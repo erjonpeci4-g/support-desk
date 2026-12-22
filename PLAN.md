@@ -58,3 +58,4 @@ Next, in this order:
 
 The quality gate in GitHub Actions fails until step 3, because no answers are recorded for the current prompt.
 
+**Open problem:** the desk pods crash on start in the cluster, the rest of it runs. Last line of the log: `ValueError: invalid literal for int() with base 10: 'tcp://10.96.42.155:80'`. The cluster is paused: `docker start support-desk-control-plane` brings it back, its settings file is `tools/kubeconfig`.
