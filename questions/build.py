@@ -64,6 +64,19 @@ def add(split, source, topic, text, customer, must=(), yes=None, person=False, k
                     customer=customer, must=list(must), yes=yes, person=person, key=key or topic, tone=TONE.get(topic) if kind == "policy" and not person else None))
 
 
+# Where one question of a topic asks for one thing only, any other fact of that topic isn't an answer
+END, OPEN = r"18(?::00)?\b|\b6(?::00)?\s*[ap]\.?m", r"10(?::00)?\b"
+SEE = r"product page"
+TIGHT = {"whats the biggest gift card": [r"250"], "which amounts do gift cards come in": [r"250", r"\b10\b"], "gift card expiry": [r"\b3\b|three"], "do gift cards run out": [r"\b3\b|three"],
+         "till when is the store open on Saturday": [END], "when does the shop in galway shut": [END], "When does the local store close?": [END], "Hi wanted to know what time the nearest store opens today?": [OPEN],
+         "opening times of the shop": [OPEN, END], "store hours please": [OPEN, END], "what time can I come by the store": [OPEN, END],
+         "last day of the sale?": [r"20(?:th)? (?:of )?jan|jan\w* 20"], "Can you tell me when the annual sale ends? I want to buy stuff before then": [r"20(?:th)? (?:of )?jan|jan\w* 20"],
+         "Hi! I am wondering when the annual sale is going to end?": [r"20(?:th)? (?:of )?jan|jan\w* 20"], "sale dates": [r"27", r"\b20"], "how long is the sale on": [r"\b20"],
+         "have you got a medium left": [SEE], "do you guys have a size 9 in stock?": [SEE], "Do you have a medium in stock?": [SEE], "I need a size medium. Is it in stock?": [SEE], "Are they available in a smaller size?": [SEE],
+         "what do silver members get": [r"free"], "whats better, silver or gold": [r"gold", r"overnight|60|500"], "Ok, but what is the difference between silver and gold?": [r"overnight|60|500"],
+         "explain the club levels please": [r"bronze", r"silver", r"gold"], "Yes, can you please tell me what the different membership levels are?": [r"bronze", r"silver", r"gold"]}
+
+
 def add_topic(split, source, topic, text, r):
     if topic == "price_match_after":
         return add(split, source, topic, text, r.choice(CUST), must=[r"before you|after you|already"], yes=False)
@@ -71,7 +84,7 @@ def add_topic(split, source, topic, text, r):
         return add_status(split, source, topic, text, r)
     if topic == "person":
         return add(split, source, topic, text, r.choice(CUST), person=True)
-    add(split, source, topic, text, r.choice(CUST), must=[rule(m) for m in T[topic]["must"]])
+    add(split, source, topic, text, r.choice(CUST), must=TIGHT.get(text) or [rule(m) for m in T[topic]["must"]])
 
 
 def by_status(*s):

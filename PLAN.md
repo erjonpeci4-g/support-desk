@@ -38,3 +38,9 @@
 | kind 0.33.0, Argo Rollouts 1.11.0, KEDA 2.21.2 | about 500 MB with images | their GitHub releases | Apache 2.0 |
 | Prometheus, Grafana, Jaeger, Valkey images | about 510 MB | Docker Hub | Apache 2.0, AGPL-3.0 (Grafana), Apache 2.0, BSD-3 |
 
+## Checks of the questions, before anything was scored
+
+- 90 random questions were read with their answer keys, and about 60 order and rule questions were compared with the policies and the order itself. No key was wrong.
+- 26 keys accepted too much (the biggest gift card would have accepted "3", which is its years). They were tightened on 22 December 2026, before any model had answered the test questions.
+- Who wrote the 523 test questions: 228 by us, 106 by our rules with random numbers, 81 by real people (ABCD), 108 from Bitext, which are generated.
+
