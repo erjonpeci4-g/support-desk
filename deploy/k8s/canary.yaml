@@ -1,0 +1,30 @@
+# The new release goes on only while its answers to the check questions stay right. Otherwise Argo Rollouts puts the old one back by itself.
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata: {name: quality}
+spec:
+  args: [{name: hash}]
+  metrics:
+    - name: check-questions-right
+      interval: 10s
+      count: 4
+      failureLimit: 1
+      inconclusiveLimit: 4
+      successCondition: len(result) > 0 && result[0] >= 0.85
+      failureCondition: len(result) > 0 && result[0] < 0.85
+      provider:
+        prometheus:
+          address: http://prometheus:9090
+          # needs at least 15 answers before it says anything
+          query: |
+            sum(desk_check_questions_total{result="right",hash="{{args.hash}}"}) / (sum(desk_check_questions_total{hash="{{args.hash}}"}) >= 15)
+    - name: model-calls-failing
+      interval: 10s
+      count: 4
+      failureLimit: 1
+      successCondition: len(result) == 0 || isNaN(result[0]) || result[0] < 0.1
+      provider:
+        prometheus:
+          address: http://prometheus:9090
+          query: |
+            sum(desk_model_errors_total{hash="{{args.hash}}"}) / sum(desk_answers_total{hash="{{args.hash}}"})

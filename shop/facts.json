@@ -1,0 +1,6 @@
+{"return_days":30,"sale_return_days":14,"gold_return_days":60,"return_label":"4.50","refund_days":5,"exchange_days":45,"faulty_days":10,"guarantee_years":2,
+"standard_time":"3 to 5","standard_cost":"3.95","free_from":75,"overnight_cost":"11.90","cutoff":"15:00","pickup_cost":"2.50","pickup_time":"4 to 6","abroad_cost":"12.50","abroad_time":"6 to 9",
+"hold_days":8,"lost_days":7,"klarna_from":50,"transfer_days":6,"basket_hours":48,"release_days":3,"invoice_years":7,"vat_days":20,"confirm_hours":24,"reset_minutes":40,"max_addresses":5,"delete_days":28,
+"silver_from":200,"gold_from":500,"news_percent":10,"news_min":40,"code_days":21,"drop_days":12,"wrap_cost":"4.20","card_min":10,"card_max":250,"card_years":3,"embroidery_letters":12,"embroidery_cost":"8.00","embroidery_days":2,
+"jeans_temp":30,"jeans_wears":6,"shirt_temp":40,"shrink":2,"gum_hours":1,"restock_weeks":3,"shop_opens":"10:00","shop_closes":"18:00","sale_start":"27 December","sale_end":"20 January","autumn_date":"1 September",
+"team_opens":"9:00","team_closes":"17:30","complaint_days":2,"review_days":4}

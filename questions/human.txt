@@ -1,0 +1,99 @@
+# split | topic | sentence. Typed by real people (ABCD, MIT licence, crowd workers playing customers). Some shortened, and brand names removed. Topics labelled by us.
+test | price_match | I am wanting to purchase the shirt but it's $94 and I've seen it online at other places for $75. Do you price match?
+test | price_match_after | I just bought jeans for $89 this morning. However, I looked at another website and they are selling the same product for $50. Can you do something about it?
+test | stain | Do you know how to get a paint stain off of the shoes?
+test | gum | Yes i would like to know how would you go about removing gum from the sole of the shoes?
+test | gum | I accidently stepped in gum. How can I remove this from the sole?
+dev | size_guide | I was interesting in buying them, but first I need to know what is the width of the shoe? Does it come in regular, wide or both?
+test | waterproof | Do you know if these are waterproof?
+test | waterproof | HI can you tell me if these boots are waterproof?
+test | stock | do you guys have a size 9 in stock?
+test | guarantee | Hi! I am looking at the boots for $84. Do these boots come with any type of warranty?
+test | payment_failed | Everytime I try to pay with my credit card, it gets rejected. Can you help me?
+test | stain | But I was wondering, how would I get a wine stain off the jacket?
+dev | stain | I am thinking of buying a jacket. Is it easy to get a stain out of it?
+test | jacket_wash | Hello Can you tell me if the jacket I want to order is dry clean only or washer?
+test | jacket_wash | Hi, I need to know if you could tell me if this jacket needs to be dry cleaned or if it can go in the washer?
+test | shrink | i would like to know if this jacket is likely to chrink?
+test | shrink | Can you tell me if it is normal to shrink after washing ti?
+test | stock | Do you have a medium in stock?
+dev | stock | I need a size medium. Is it in stock?
+test | stain | I like to know how to remove a grass stain from these jeans?
+test | jeans_wash | How often do they need to be washed? I mean the jeans
+test | size_guide | Hi, I was wondering about the jeans you sell. I have very lanky legs and was wondering the length of the leg seams?
+test | size_guide | How long is the leg length of the jeans?
+test | tailoring | Are you able to tailor them?
+test | tailoring | It's about the jeans. I'd like to know how much it would cost to have them tailored?
+test | shrink | I was trying to figure out what size I should order. I was wondering how much it will shrink after washing?
+dev | stock | Are they available in a smaller size?
+test | order_change_how | I accidently chose the wrong size on my shirt. Can I remove that item?
+dev | order_change_how | Is there a way to remove the item?
+test | account_edit | Hey, can you update the phone number on my acct?
+test | account_edit | My phone number isn't correct, can I change it?
+test | order_change_how | Hi there. I was hoping i could add something to my existing order?
+test | order_change_how | I placed an order earlier and thought I got everything, but I realized I forgot to add a jacket to my cart! Can I add the jacket to my order?
+test | order_change_how | Hi! I accidentally chose 2 days shipping for my last purchase. Can I change it to free shipping instead?
+test | account_edit | Hello, I need help with changing my primary payment method, since it doesn't seem to show up correctly. Can you help me with this?
+dev | account_edit | Can I just give you a different credit card number?
+test | order_change_how | Hi can you upgrade my order to overnight shipping?
+dev | order_change_how | Hi. I wanted to see if I could get my order upgraded to overnight delivery?
+test | club | Yes, can you please tell me what the different membership levels are?
+test | club | Ok, but what is the difference between silver and gold?
+test | stock | Why are items always out of stock?
+dev | stock | HI..How come everything I want is always out of stock??
+test | reserve | Hello! I have noticed the boots are out of stock. Anyway I can order them through you?
+test | return_window | What is the refund policy of your brand?
+test | return_window | I wonder if you can give me your return policy? I have Bronze.
+test | gift_wrap | How much is it to have my items gift wrapped?
+test | gift_wrap | I would possibly like to gift wrap my item. How would I go about this?
+test | embroidery | I love having my name on my clothes. How much did embroidery cost?
+test | embroidery | Hi so sorry to bother you. I was wondering how much extra it would cost me to have my name stitched to an item?
+test | overnight_cost | What's the cost of overnight shipping?
+test | overnight_cost | Can you tell me how much overnight shipping costs?
+dev | overnight_cost | Can you please tell me the price of overnight shipping?
+test | delivery_free | Hello! I'm doing some shopping for a baby shower. Can you tell me if my cart will qualify for free shipping?
+test | delivery_free | Hi! I have a bunch of stuff to buy before I go back to school, can you tell me if my cart qualifies for free shipping?
+dev | password_reset | I forgot my password. Can you give it to me?
+test | password_reset | I forgot my password and was wandering if you could help?
+test | username | Hello, could you help me get my account name back?
+test | username | Hi i need to access my account but I forgot my user name. Can you help?
+test | return_how | Hi! What should I do if I want to return an item?
+dev | return_how | Hi! Can you help me return an item please?
+test | faulty | Hola! I received a pair of jeans that had a stain on them when I got them. Can I make a return?
+test | website_broken | I am searching for some jeans and keep getting results for mary janes? help
+test | website_broken | Can you help me with a search problem on your website?
+test | stain | Can you tell me if pasta sauce may come off easily on the shirt for $49?
+test | shirt_wash | How do I wash this shirt?
+test | shirt_wash | I'm thinking about buying the shirt. It would look great on my son but he's not very good clothes requiring special attention. What are the cleaning instructions?
+test | size_guide | Hi, I'm looking at the shirt and hoping you can tell me how long the arm length is?
+dev | size_guide | Hello, how long is the arm length on the shirt?
+test | shrink | Can you please tell me if a shirt I ordered will shrink? Thanks,
+test | website_broken | ive been adding items to my cart but the cart isn't updating when things are added to it. any ideas as to why?
+test | website_broken | Hi, I'm hoping to place an order, but I can't seem to add any items to my cart. Can you help with this?
+dev | website_broken | Is there anything on my end I can do to make it work faster?
+test | website_broken | Hello! I'm trying to use the websire but its running really slow. Can you tell me why?
+test | autumn | hello!! when does the fall collection drop?
+test | autumn | I was just wondering when the fall collection will be available?
+test | shop_hours | When does the local store close?
+test | shop_hours | Hi wanted to know what time the nearest store opens today?
+test | sale_when | Can you tell me when the annual sale ends? I want to buy stuff before then
+test | sale_when | Hi! I am wondering when the annual sale is going to end?
+test | code_valid | Hey! Can you tell me more about promo codes? I'm wondering when they expire.
+test | code_valid | I received a promo code and was wondering how long it is good for?
+dev | code_valid | Can you tell me when my promo code expires?
+test | person | I just bought something and it says I was charged twice. Can you please take one of the charges off?
+test | person | Hi....i received an email saying that i was charged 40$ for a premium subscription but I did not ask for it. Is it possible to be reimbursed?
+test | person | Who wants a boring, gray, button-up shirt anyway? Not THIS guy! I never bought it and it is on my bill. Can you help me out?
+test | person | What on EARTH is this nonsense? Is this how you retain customers? I will not put up with this nonsense!
+dev | person | My bill is showing that y'all charged me twice. Can you please refund one?
+test | order_status | I never recieved my order, can you check the shipping status?
+test | order_status | wanted to know my status of the shipping?
+test | order_status | Can you confirm when my item will be delivered?
+test | order_status | Hi there. Can you check the status of an order? 
+dev | order_status | Hi there. Whats my order status?
+test | refund_status | I would like double check my refund status for order {order}
+test | refund_status | Can you please tell me the status of my refund?
+test | refund_status | I wanted to check the status of my refund
+test | refund_status | Hello, I'd like to get the status of my efund?
+test | refund_status | Hi, I wanted to know what was happening with my refund?
+dev | refund_status | I returned an item but have not received the credit?

@@ -1,0 +1,19 @@
+{
+"return_window":{"policy":"returns","text":"You can return an item within {return_days} days after delivery if it is unworn and still has its tags. Sale items can be returned within {sale_return_days} days, and Gold members have {gold_return_days} days for everything."},
+"return_how":{"policy":"returns","text":"Open My orders, choose the item and print the label. The label costs €{return_label}, or nothing if the item is faulty or wrong. We pay the refund within {refund_days} working days after the parcel reaches us.","also":["refunds"]},
+"refund_time":{"policy":"refunds","text":"We pay refunds within {refund_days} working days after your parcel reaches our warehouse, to the payment method you used."},
+"exchange":{"policy":"exchanges","text":"You can swap an unworn item for another size or colour within {exchange_days} days after delivery, free of charge. Open My orders and choose Exchange."},
+"delivery_time":{"policy":"delivery","text":"Standard delivery takes {standard_time} working days. Overnight delivery arrives the next working day if you order before {cutoff}."},
+"delivery_options":{"policy":"delivery","text":"Standard delivery takes {standard_time} working days and costs €{standard_cost}, or nothing over €{free_from}. Overnight costs €{overnight_cost} and arrives the next working day if you order before {cutoff}. A pickup point costs €{pickup_cost} and takes {pickup_time} working days."},
+"cancel_fee":{"policy":"order_changes","text":"There is no cancellation fee. You can cancel for free in My orders until the order is packed. Once it is shipped, you can return it instead."},
+"address_change":{"policy":"order_changes","text":"You can change the delivery address in My orders until the parcel is shipped. After that it can't be changed."},
+"payment_methods":{"policy":"payment","text":"We accept Visa, Mastercard, PayPal, Apple Pay and bank transfer. Orders from €{klarna_from} can be paid in 3 parts with Klarna."},
+"invoice_get":{"policy":"invoices","text":"The invoice is a PDF in My orders, next to the order, as soon as the order is shipped. You can download it for {invoice_years} years."},
+"account_create":{"policy":"account","text":"Choose Sign up and enter your email address. The link in the confirmation email works for {confirm_hours} hours. You can also order as a guest, without an account."},
+"password_reset":{"policy":"account","text":"Choose Sign in, then Forgot password. We email you a link that works for {reset_minutes} minutes."},
+"account_edit":{"policy":"account","text":"You can change your name, phone, email or payment card under Account, Details."},
+"account_delete":{"policy":"account","text":"Open Account, Privacy, Delete. Everything is erased after {delete_days} days."},
+"newsletter":{"policy":"codes","text":"To join, enter your email at the bottom of our website: you get {news_percent}% off your first order from €{news_min}. To stop the newsletter, use the link at the bottom of any issue."},
+"contact_hours":{"policy":"contact","text":"Our team answers by chat, email and phone, Monday to Friday from {team_opens} to {team_closes}."},
+"review_leave":{"policy":"website","text":"Open My orders and choose the item once it has been delivered. Your review appears within {review_days} days."}
+}

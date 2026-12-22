@@ -1,0 +1,13 @@
+*
+!requirements.txt
+!models/bge-small*
+!shop
+!desk
+!evals
+!questions
+!deploy
+!app
+!app.py
+**/__pycache__
+evals/recorded
+evals/runs

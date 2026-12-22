@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Desk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23ffd84d' d='M0 0h32v32H0z'/><path fill='%23fff' d='M7 3h18v24l-3-2-3 2-3-2-3 2-3-2-3 2z'/><path stroke='%23161616' stroke-width='2' d='M10 9h12M10 14h12M10 19h7'/></svg>">
+<style>
+:root{--till:#ffd84d;--deep:#f3c625;--ink:#161616;--soft:#6a6455;--paper:#fff;--line:#e4dfd0;--you:#d4231c}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-gutter:stable}
+body{background:var(--till);color:var(--ink);font:17px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.main{background:var(--ink);color:#fff;padding:11px 20px;font-weight:600}
+.main:hover{background:#333}.main:disabled{opacity:.45;cursor:default}
+.plain{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.plain:hover{text-decoration-thickness:3px}
+[hidden]{display:none!important}
+
+/* the till receipt: how one answer was made, and what it took */
+.slip{background:var(--paper);font:15px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;padding:26px 24px 40px;filter:drop-shadow(0 10px 18px #7a5c0040);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.slip h3{font:700 17px/1.3 inherit;font-family:inherit;letter-spacing:0;text-align:center;margin-bottom:14px}
+.slip div{display:flex;justify-content:space-between;gap:14px}
+.slip div span:last-child{white-space:nowrap}
+.slip small{display:block;color:var(--soft);font-size:14px;padding-left:14px;margin-top:-1px;overflow-wrap:anywhere}
+.slip hr{border:0;border-top:2px dashed #b9b29c;margin:12px 0}
+.slip .sum{font-weight:700;font-size:18px}
+.slip .big{font-size:30px;font-weight:700;line-height:1.2}
+
+/* start */
+#start{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:7vw;align-items:center;padding:6vh 8vw;max-width:1500px;margin:auto}
+#start h1{font-size:clamp(52px,8vw,116px);margin-bottom:26px}
+#start p{font-size:22px;max-width:25em;margin-bottom:34px}
+.row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+#start .slip{transform:rotate(2deg)}
+
+/* frame */
+header{display:flex;align-items:center;gap:30px;padding:20px 32px}
+header h1{font-size:28px}
+nav{display:flex;gap:24px;margin-right:auto}
+nav button{padding:4px 0;border-bottom:4px solid transparent;font-weight:600}
+nav button[aria-current=page]{border-color:var(--ink)}
+.down{background:var(--you);color:#fff;padding:9px 32px}
+
+/* inbox */
+.desk{display:grid;grid-template-columns:360px minmax(0,1fr) 370px;gap:28px;padding:4px 32px 32px;height:calc(100vh - 86px)}
+.down:not([hidden])~#app .desk{height:calc(100vh - 129px)}
+.list{overflow-y:auto;background:var(--paper);scrollbar-width:thin}
+.list h2{font-size:16px;letter-spacing:0;padding:16px 18px 6px;position:sticky;top:0;background:var(--paper);z-index:1}
+.list h2.you{color:var(--you)}
+.msg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;padding:11px 18px;border-bottom:1px solid var(--line)}
+.msg:hover{background:#fff8dd}.msg.on{background:var(--ink);color:#fff}
+.msg b{font-weight:600}.msg i{font-style:normal;font-size:15px;color:var(--soft)}.msg.on i{color:#ccc}
+.msg span{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg.you i{color:var(--you);font-weight:600}.msg.you.on i{color:#ff9b95}
+.talk{overflow-y:auto;padding:4px 4px 20px;display:flex;flex-direction:column;gap:18px;scrollbar-width:thin}
+.who{font-size:15px;margin-bottom:6px}
+.said{background:var(--paper);padding:18px 22px;font-size:20px;line-height:1.4;max-width:34em;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-line}
+.back{align-self:flex-end;max-width:36em;width:100%}
+.back .said{background:var(--ink);color:#fff;max-width:none}
+.back .who{text-align:right}
+.back.you .said{background:var(--you)}
+.under{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px}
+.under .right{margin-left:auto}.under .set{font-weight:700;text-decoration:none}
+.source{background:var(--paper);border-left:8px solid var(--ink);padding:14px 20px;margin-top:12px}
+.source h3{font-size:17px;letter-spacing:0;margin-bottom:4px}
+textarea{width:100%;border:2px solid var(--ink);background:var(--paper);padding:12px 14px;min-height:96px;resize:vertical}
+.write{background:var(--paper);padding:14px 18px 18px;border-top:4px solid var(--till)}
+.write label{display:block;font-weight:600;margin-bottom:6px}
+select,input[type=text]{border:2px solid var(--ink);background:var(--paper);padding:7px 9px;width:100%}
+.write textarea{min-height:70px;margin:8px 0}
+.side{overflow-y:auto;padding-bottom:20px;scrollbar-width:none}
+.left{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+
+/* policies */
+.sheet{max-width:980px;margin:0 auto;padding:10px 32px 80px}
+.sheet>p{font-size:19px;margin:10px 0 26px;max-width:36em}
+.sheet h2{font-size:44px}
+.pol{background:var(--paper);padding:20px 26px;margin-bottom:12px;line-height:1.9}
+.pol h3{font-size:20px;margin-bottom:4px;line-height:1.3}
+.pol input{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--deep);background:#fff8dd;padding:0 4px;text-align:center}
+.pol input:focus{background:var(--till);outline:0;border-color:var(--ink)}
+
+/* cost and quality */
+.cost{max-width:1240px;margin:0 auto;padding:10px 32px 80px}
+.cost h2{font-size:44px;margin-bottom:12px;max-width:18em}
+.cost>p{font-size:19px;max-width:42em;margin-bottom:30px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-bottom:44px;align-items:start}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.cost h3{font-size:22px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:var(--paper)}
+td,th{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);font-weight:400;font-variant-numeric:tabular-nums}
+th{font-size:15px;color:var(--soft);vertical-align:bottom;line-height:1.2}
+td:first-child,th:first-child{text-align:left}
+td .bar{display:block;height:10px;background:var(--ink);min-width:2px}
+.note{font-size:15px;color:#5a4a10;margin-top:12px;max-width:44em}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 22px;display:flex;gap:20px;z-index:9;max-width:92vw;box-shadow:0 12px 30px #0005}
+#back{display:none}
+@media(max-width:1180px){.desk,.down:not([hidden])~#app .desk{grid-template-columns:320px minmax(0,1fr);height:auto}.left{height:calc(100vh - 100px);position:sticky;top:10px}.side{grid-column:2}.talk,.side{overflow:visible}}
+@media(max-width:760px){
+  #start{grid-template-columns:minmax(0,1fr);padding:44px 22px;gap:40px}#start .slip{max-width:330px}
+  header{flex-wrap:wrap;gap:12px 20px;padding:16px 18px}nav{order:3;flex-basis:100%;gap:18px}header .main{margin-left:auto}
+  .desk{display:block;padding:0 14px 40px}.left{height:auto;position:static;display:block}.list{max-height:none}
+  .desk.open .left{display:none}.desk:not(.open) .talk,.desk:not(.open) .side{display:none}
+  .desk.open #back{display:inline-block;margin:4px 0 16px}.side{margin-top:24px}
+  .sheet,.cost{padding:6px 16px 60px}.sheet h2,.cost h2{font-size:34px}.pol{padding:16px 18px}
+  .pair,.cols{grid-template-columns:minmax(0,1fr);gap:26px}td,th{padding:9px 6px}th{font-size:14px}td:has(.bar){display:none}.cost th[colspan]{width:auto!important}
+  .desk,.down:not([hidden])~#app .desk{height:auto}
+}
+@media(prefers-reduced-motion:no-preference){.slip.new{animation:print .5s steps(9)}@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}
+</style>
+</head>
+<body>
+<div class="down" id="down" hidden></div>
+
+<section id="start" hidden>
+  <div>
+    <h1>Support Desk</h1>
+    <p>Answers your shop's customers from your own policies and orders, with as little computing as each question needs. When it isn't sure, it hands over to you.</p>
+    <div class="row">
+      <button class="main" data-do="examples">Use an example: 12 messages</button>
+      <button class="plain" data-do="open">Write one yourself</button>
+    </div>
+  </div>
+  <div class="slip" id="sample" aria-hidden="true"></div>
+</section>
+
+<section id="app" hidden>
+  <header>
+    <h1>Support Desk</h1>
+    <nav>
+      <button data-view="inbox">Inbox</button><button data-view="policies">Policies</button><button data-view="cost">Cost and quality</button>
+    </nav>
+    <button class="main" data-do="examples" id="more">Add 12 example messages</button>
+  </header>
+
+  <div class="desk" id="inbox">
+    <div class="left">
+      <div class="list" id="list"></div>
+      <form class="write" id="write">
+        <label for="as">Write as a customer</label>
+        <select id="as"></select>
+        <textarea id="text" maxlength="1000" placeholder="Where is my order?" aria-label="Message"></textarea>
+        <div class="row"><button class="main" id="send">Send</button><button type="button" class="plain" data-do="clear">Empty the inbox</button></div>
+      </form>
+    </div>
+    <div class="talk" id="talk"></div>
+    <div class="side" id="side"></div>
+  </div>
+
+  <div class="sheet" id="policies" hidden>
+    <h2>Policies</h2>
+    <p>Click a yellow value to change it. Saved replies follow at once, and remembered answers that relied on it are dropped.</p>
+    <div id="pols"></div>
+  </div>
+
+  <div class="cost" id="cost" hidden></div>
+</section>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const BY = {ready:'Saved reply', cache:'Remembered answer', small:'Small model', big:'Big model', person:'You'}
+let S = {messages:[], policies:[], facts:{}, customers:[], models:{}}, R = {}, view = 'inbox', on = null, busy = false, shownSource = null, fresh = null
+
+const api = async (path, method = 'GET', body) => {
+  const r = await fetch('/api/' + path, {method, headers: body ? {'Content-Type':'application/json'} : {}, body: body && JSON.stringify(body)})
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || 'The desk did not answer.')
+  return r.json()
+}
+const pct = x => (100 * x).toFixed(x && x < .1 ? 1 : 0) + '%'
+const sec = x => x < .1 ? Math.max(1, Math.round(1000 * x)) + ' ms' : x.toFixed(1) + ' s'
+const time = t => new Date(t * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+const open_ = m => m.route === 'person' && !m.reply
+
+const STEP = {
+  understand: s => ['Read the message', ''], 'check message': s => ['Check for tricks', s.result === 'fine' ? '' : s.result],
+  'answered before?': s => ['Answered before?', s.result === 'no' ? 'no' : s.result === 'exact' ? 'yes, same words' : 'yes, in other words'],
+  'find policies': s => ['Find policies', s.result], 'ask the small model': s => ['Small model', s.result || ''], 'ask the big model': s => ['Big model', s.result || ''],
+  'check answer': s => ['Check the answer', s.result === 'fine' ? '' : s.result]}
+function slip(m) {
+  const lines = m.steps.map(s => { const [a, b] = STEP[s.name](s); return `<div><span>${a}</span><span>${sec(s.ms / 1000)}</span></div>${b ? `<small>${esc(b)}</small>` : ''}` }).join('')
+  return `<h3>${BY[m.route] === 'You' ? 'HANDED TO YOU' : 'ANSWERED BY<br>' + BY[m.route].toUpperCase()}</h3>${lines}<hr>
+    <div class="sum"><span>Graphics card</span><span>${m.gpu ? sec(m.gpu) : '0'}</span></div><div><span>Customer waited</span><span>${sec(m.seconds)}</span></div>
+    <hr><small style="padding:0">${esc(m.why)}${m.cached ? ` First asked as: "${esc(m.cached.question)}"` : ''}</small>`
+}
+$('#sample').innerHTML = slip({route:'small', gpu:.6, seconds:.7, why:'Easy enough for the small model.', steps:[{name:'understand', ms:8}, {name:'check message', ms:1, result:'fine'}, {name:'answered before?', ms:1, result:'no'}, {name:'find policies', ms:2, result:'gifts, delivery'}, {name:'ask the small model', ms:640}, {name:'check answer', ms:1, result:'fine'}]})
+
+function row(m) {
+  return `<button class="msg ${open_(m) ? 'you' : ''} ${m.id === on ? 'on' : ''}" data-id="${m.id}"><b>${esc(m.name)}</b><i>${open_(m) ? 'Needs you' : m.route === 'person' ? 'You' : BY[m.route]}</i><span>${esc(m.text)}</span></button>`
+}
+const source = id => S.policies.find(p => p.id === id)
+const fill = t => esc(t).replace(/\{(\w+)\}/g, (_, k) => `<b>${esc(S.facts[k])}</b>`)
+
+function draw() {
+  const started = S.messages.length || view !== 'inbox' || document.body.dataset.open
+  $('#start').hidden = !!started; $('#app').hidden = !started
+  for (const v of ['inbox', 'policies', 'cost']) $('#' + v).hidden = v !== view
+  document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', false) || b.dataset.view === view && b.setAttribute('aria-current', 'page'))
+  $('#more').hidden = view !== 'inbox'
+  const off = Object.values(S.models).filter(m => !m.up).map(m => m.name)
+  $('#down').hidden = !off.length
+  $('#down').textContent = off.length === 2 ? 'Both models are off. Saved replies still work, everything else comes to you.' : off.length ? `${off[0]} is off. Its questions go one step up.` : ''
+  const ms = [...S.messages].reverse(), you = ms.filter(open_), rest = ms.filter(m => !open_(m))
+  $('#list').innerHTML = (you.length ? `<h2 class="you">Needs you: ${you.length}</h2>` + you.map(row).join('') : '') + (rest.length ? `<h2>Answered: ${rest.length}</h2>` + rest.map(row).join('') : '') || '<h2>No messages yet</h2>'
+  const m = S.messages.find(x => x.id === on)
+  $('#inbox').classList.toggle('open', !!m)
+  if (!m) { $('#talk').innerHTML = $('#side').innerHTML = '' } else {
+    const person = m.route === 'person', c = S.customers.find(c => c.id === m.customer) || {}
+    const srcs = m.source.map(id => { const p = source(id); return `<button class="plain" data-src="${esc(id)}">${esc(p ? p.title : 'Order ' + id)}</button>` }).join('')
+    const p = shownSource && source(shownSource)
+    $('#talk').innerHTML = `<button class="plain" id="back" data-do="list">All messages</button>
+      <div><div class="who"><b>${esc(m.name)}</b>, ${esc(c.level)} member, ${time(m.at)}</div><div class="said">${esc(m.text)}</div></div>
+      <div class="back ${open_(m) ? 'you' : ''}"><div class="who">${person ? 'Sent for now' : BY[m.route]}</div><div class="said">${esc(m.answer)}</div>
+        ${person ? '' : `<div class="under"><span>From:</span>${srcs}<span class="right row">${['right', 'wrong'].map(k => `<button class="${m.mark === k ? 'set' : 'plain'}" data-mark="${k}">${k === 'right' ? 'Good answer' : 'Wrong answer'}${m.mark === k ? ' &#10003;' : ''}</button>`).join('')}</span></div>`}
+        ${shownSource ? `<div class="source"><h3>${esc(p ? p.title : 'Order ' + shownSource)}</h3>${p ? fill(p.text) : 'Looked up on this customer\'s own account.'}</div>` : ''}</div>
+      ${m.reply ? `<div class="back"><div class="who">You</div><div class="said">${esc(m.reply)}</div></div>` : ''}
+      ${open_(m) ? `<form class="back" id="reply"><label class="who" for="mine" style="display:block">Your answer to ${esc(m.name.split(' ')[0])}</label><textarea id="mine" required maxlength="2000"></textarea><div class="under"><button class="main right">Send answer</button></div></form>` : ''}`
+    $('#side').innerHTML = `<div class="slip ${fresh === m.id ? 'new' : ''}">${slip(m)}</div>`
+    fresh = null
+  }
+  if (view === 'policies') $('#pols').innerHTML = S.policies.map(p => `<div class="pol"><h3>${esc(p.title)}</h3>${esc(p.text).replace(/\{(\w+)\}/g, (_, k) => `<input data-fact="${k}" value="${esc(S.facts[k])}" style="width:${String(S.facts[k]).length + 2}ch" aria-label="${k.replace(/_/g, ' ')}">`)}</div>`).join('')
+  if (view === 'cost') cost()
+}
+
+function receipt(title, x) {
+  const line = (a, b) => `<div><span>${a}</span><span>${b}</span></div>`
+  const routes = Object.entries(x.routes).sort((a, b) => Object.keys(BY).indexOf(a[0]) - Object.keys(BY).indexOf(b[0])).map(([k, v]) => line(k === 'person' ? 'Handed to a person' : BY[k], pct(v))).join('')
+  return `<div class="slip"><h3>${title}</h3>${routes}<hr>${line('Right', pct(x.right))}${line('Wrong', pct(x.wrong))}${line('Handed over, though it had the answer', pct(x.passed_on))}<hr>
+    ${line('Slowest 1 in 20 waited', sec(x.p95))}${x.wh ? line('Electricity', x.wh.toFixed(0) + ' Wh') : ''}<div class="sum"><span>Graphics card, 1,000 answers</span></div><div class="big"><span></span><span>${Math.round(x.gpu_seconds_per_1000).toLocaleString('en')} s</span></div></div>`
+}
+function cost() {
+  if (!R.everything) { $('#cost').innerHTML = '<h2>Cost and quality</h2><p>No measurement in this copy.</p>'; return }
+  const b = R.big, e = R.everything, less = 1 - e.gpu_seconds_per_1000 / b.gpu_seconds_per_1000
+  const max = b.gpu_seconds_per_1000, live = S.messages, n = live.length
+  $('#cost').innerHTML = `<h2>${pct(less)} less computing than sending everything to the big model</h2>
+    <p>Measured on ${e.n} test questions the desk had never seen. Computing is the time the graphics card works, not money.</p>
+    <div class="pair">${receipt('EVERYTHING TO THE<br>BIG MODEL', b)}${receipt('THIS<br>DESK', e)}</div>
+    <div class="cols"><div><h3>What each part does on its own</h3><table><tr><th>Setup</th><th>Right</th><th>Wrong</th><th colspan="2" style="width:46%">Graphics card, 1,000 answers</th></tr>
+      ${R.parts.map(p => `<tr><td>${esc(p.name)}</td><td>${pct(p.right)}</td><td>${pct(p.wrong)}</td><td style="width:30%"><span class="bar" style="width:${100 * p.gpu / max}%"></span></td><td>${Math.round(p.gpu).toLocaleString('en')} s</td></tr>`).join('')}</table></div>
+    <div><h3>If customers repeat each other</h3><table><tr><th>Repeated policy questions</th><th>Remembered</th><th>Remembered and wrong</th><th>Graphics card, 1,000 answers</th></tr>
+      ${R.repeats.map(p => `<tr><td>${pct(p.rate)}</td><td>${pct(p.hits)}</td><td>${pct(p.wrong_hits)}</td><td>${Math.round(p.gpu).toLocaleString('en')} s</td></tr>`).join('')}</table></div></div>
+    ${n ? `<h3 style="margin-top:44px">Your inbox so far</h3><table><tr><th>Answered by</th><th>Messages</th><th>Graphics card</th></tr>${Object.keys(BY).map(k => { const x = live.filter(m => m.route === k); return x.length ? `<tr><td>${BY[k]}</td><td>${x.length}</td><td>${sec(x.reduce((a, m) => a + m.gpu, 0)).replace(/^1 ms$/, '0')}</td></tr>` : '' }).join('')}</table>` : ''}`
+}
+
+let hide
+function toast(t, undo) {
+  $('#toast').innerHTML = `<span>${esc(t)}</span>${undo ? '<button class="plain">Undo</button>' : ''}`
+  $('#toast').hidden = false; clearTimeout(hide); hide = setTimeout(() => $('#toast').hidden = true, 7000)
+  if (undo) $('#toast button').onclick = () => { $('#toast').hidden = true; undo() }
+}
+async function load() { S = await api('state'); draw() }
+async function send(text, customer, look = true) {
+  const m = await api('messages', 'POST', {text, customer})
+  S.messages.push(m); if (look) { on = m.id; fresh = m.id; shownSource = null }
+  return m
+}
+async function change(fact, value) {
+  const old = S.facts[fact]
+  try {
+    const r = await api('facts/' + fact, 'PUT', {value}); await load()
+    if (r.touched.length) toast(`Changed. ${r.dropped === 1 ? '1 remembered answer' : r.dropped + ' remembered answers'} dropped.`, () => change(fact, old))
+  } catch (e) { draw(); toast(e.message) }
+}
+const DO = {
+  async examples() {
+    if (busy) return; busy = true; document.body.dataset.open = 1; view = 'inbox'
+    document.querySelectorAll('[data-do=examples]').forEach(b => b.disabled = true)
+    try { const list = await api('examples'); for (const [i, x] of list.entries()) { $('#more').textContent = `Answering ${i + 1} of ${list.length}`; await send(x.text, x.customer, innerWidth > 760); draw() } } catch (e) { toast(e.message) }
+    busy = false; $('#more').textContent = 'Add 12 example messages'
+    document.querySelectorAll('[data-do=examples]').forEach(b => b.disabled = false); load()
+  },
+  open() { document.body.dataset.open = 1; draw(); $('#text').focus() },
+  list() { on = null; draw() },
+  async clear() { const old = S.messages; if (!old.length) return; await api('messages', 'DELETE'); on = null; await load(); toast('The inbox is empty.') }}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.do) return DO[b.dataset.do]()
+  if (b.dataset.view) { view = b.dataset.view; document.body.dataset.open = 1; draw(); scrollTo(0, 0) }
+  if (b.dataset.id) { on = b.dataset.id; shownSource = null; draw(); if (innerWidth <= 760) scrollTo(0, 0) }
+  if (b.dataset.src) { shownSource = shownSource === b.dataset.src ? null : b.dataset.src; draw() }
+  if (b.dataset.mark) { const m = S.messages.find(m => m.id === on); m.mark = m.mark === b.dataset.mark ? null : b.dataset.mark; draw(); api('messages/' + m.id, 'PUT', {mark: m.mark}) }
+})
+document.addEventListener('change', e => { if (e.target.dataset.fact) change(e.target.dataset.fact, e.target.value) })
+document.addEventListener('submit', async e => {
+  e.preventDefault()
+  if (e.target.id === 'reply') { const m = S.messages.find(m => m.id === on); m.reply = $('#mine').value.trim(); if (!m.reply) return; draw(); return api('messages/' + m.id, 'PUT', {reply: m.reply}) }
+  const t = $('#text').value.trim(); if (!t || busy) return
+  busy = true; $('#send').disabled = true; $('#send').textContent = 'Answering'
+  try { await send(t, $('#as').value); $('#text').value = '' } catch (x) { toast(x.message) }
+  busy = false; $('#send').disabled = false; $('#send').textContent = 'Send'; load()
+})
+$('#text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#write').requestSubmit() } })
+;(async () => {
+  [S, R] = await Promise.all([api('state'), api('results')])
+  $('#as').innerHTML = S.customers.filter(c => c.orders.length).map(c => `<option value="${c.id}">${esc(c.name)}: ${c.orders.map(o => o.id + ' ' + o.status).join(', ')}</option>`).join('')
+  if (S.messages.length && innerWidth > 760) on = S.messages.at(-1).id
+  draw()
+  setInterval(async () => { if (busy || document.hidden || view !== 'inbox' || document.activeElement?.id === 'mine') return; const o = JSON.stringify([S.messages, S.models]); const s = await api('state').catch(() => null); if (s && !busy && JSON.stringify([s.messages, s.models]) !== o) { S = s; draw() } }, 5000)
+})()
+</script>
+</body>
+</html>

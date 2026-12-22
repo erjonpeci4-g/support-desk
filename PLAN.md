@@ -1,0 +1,40 @@
+# Plan, decisions and results
+
+**Niche:** small online shops that get the same customer questions every day: orders, returns, delivery.
+**Goal:** answer correctly with as little computing per answer as possible, and hand over to a person when unsure.
+
+## Decisions
+
+| Decision | Why |
+|---|---|
+| A made-up clothing shop, Halden Row in Ireland, with 21 policies, 40 customers and 160 orders. Today is always 15 December 2026 | Right answers can be checked by code, and no real customer's data is needed |
+| Policies are text with named facts (`{return_days}`) | A changed fact updates saved replies at once and tells the cache exactly which answers to drop |
+| Small model Qwen3.5-2B, big model Qwen3.5-4B, both 4-bit in llama.cpp | Both fit on a 6 GB card together. Qwen3.5-0.8B was tried first and dropped: too many wrong answers when read by eye |
+| Orders are looked up by code, for the signed-in customer only. The model can't choose an order | A model that can't ask for another customer's order can't be talked into it |
+| The router is a set of small linear heads on bge-small vectors, on the processor | About 10 ms per message and no graphics card |
+| The small-model head learns from what the small model really got right on the training questions | It predicts the thing that matters, not how hard a question sounds |
+| Answers about orders are never remembered | They are personal |
+| Remembered answers keep the version of every policy that was shown to the model | After a policy change only the answers that relied on it go |
+| Every answer of both models is recorded | The whole desk can be measured again without a graphics card, also in GitHub Actions |
+| Answers are graded by code: needed facts, yes or no, tone, person or not | Repeatable and free. Checked against reading by eye |
+| Cost is graphics card seconds, electricity and tokens | Everything runs locally, so an amount of money would be made up |
+| In the cluster the model servers stay on the computer itself | The graphics card can't be reached from a kind cluster on Windows |
+| Copies are added when messages wait for the gateway, not when they wait for a model | There is one graphics card, so more copies can't make a model faster |
+| The canary is judged by questions with known answers, sent to both releases all the time | Real customers' messages have no known answer, so quality can't be read from them |
+| Remembered answers are shared only between copies of the same release | A bad release can't hide behind old answers or leave bad ones behind |
+
+## Downloads
+
+| What | Size | From | Licence |
+|---|---|---|---|
+| Qwen3.5-4B Q4_K_M | 3.0 GB | huggingface.co/ggml-org | Apache 2.0 |
+| Qwen3.5-2B Q4_K_M | 1.3 GB | huggingface.co/unsloth | Apache 2.0 |
+| Qwen3.5-0.8B Q8 (tried, dropped, deleted) | 0.8 GB | huggingface.co | Apache 2.0 |
+| bge-small-en-v1.5 ONNX | 133 MB | huggingface.co/BAAI | MIT |
+| llama.cpp b13602, Vulkan | 31 MB | github.com/ggml-org | MIT |
+| Bitext customer support | 19 MB | huggingface.co/datasets/bitext | CDLA-Sharing-1.0 |
+| ABCD | 31 MB | github.com/asappresearch | MIT |
+| deepset/prompt-injections | <1 MB | huggingface.co/datasets/deepset | Apache 2.0 |
+| kind 0.33.0, Argo Rollouts 1.11.0, KEDA 2.21.2 | about 500 MB with images | their GitHub releases | Apache 2.0 |
+| Prometheus, Grafana, Jaeger, Valkey images | about 510 MB | Docker Hub | Apache 2.0, AGPL-3.0 (Grafana), Apache 2.0, BSD-3 |
+

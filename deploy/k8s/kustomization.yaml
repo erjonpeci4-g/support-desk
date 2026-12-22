@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: support-desk
+resources: [desk.yaml, store.yaml, canary.yaml, scaling.yaml, watching.yaml]
+configMapGenerator:
+  - name: prometheus
+    files: [prometheus.yml, alerts.yml]
+  - name: grafana-dashboards
+    files: [dashboard.json]
+  - name: grafana-setup
+    files: [grafana.yml]
+images:
+  - {name: support-desk, newTag: v1}

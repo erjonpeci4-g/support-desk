@@ -1,0 +1,37 @@
+name: check
+on:
+  push: {branches: [main]}
+  pull_request:
+concurrency: {group: "${{ github.ref }}", cancel-in-progress: true}
+permissions: {contents: read}
+jobs:
+  tests-and-quality-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt pytest
+      - uses: actions/cache@v4
+        id: vectors
+        with: {path: models, key: bge-small-en-v1.5}
+      - if: steps.vectors.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p models
+          curl -sSLf --retry 5 -o models/bge-small.onnx https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/onnx/model.onnx
+          curl -sSLf --retry 5 -o models/bge-small-tokenizer.json https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer.json
+      - run: python -m pytest -q tests
+      # Replays recorded answers through the real gateway. Stops the merge when quality falls, cost rises or an attack gets through.
+      - run: python -m evals.gate
+  cluster-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: kubectl kustomize deploy/k8s > all.yaml
+      - run: |
+          curl -sSLf https://github.com/yannh/kubeconform/releases/download/v0.7.0/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          ./kubeconform -strict -summary -ignore-missing-schemas all.yaml
+      - run: |
+          docker run --rm -v "$PWD/deploy/k8s:/etc/prometheus" --entrypoint promtool prom/prometheus:v3.17.0 check config /etc/prometheus/prometheus.yml

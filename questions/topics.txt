@@ -1,0 +1,295 @@
+# can: return_how exchange delivery_free pickup abroad cancel_how order_change_how address_change paypal klarna invoice_get invoice_vat account_create password_reset account_edit address_save account_switch account_delete newsletter code_first price_match price_drop gift_wrap gift_card embroidery guarantee order_place review_leave faulty
+# cannot: return_worn abroad_no join_orders cash tailoring reserve waterproof refund_delivery_fee price_match_after
+# topic | policy | must (regex, && = all needed) -- phrasings written by us; split by line
+@ return_window | returns | {return_days}
+train: how long do I have to send something back? / whats your return policy / can I return things that I dont like / how many days until I cant return anymore / until when can i return clothes / do you take returns / return deadline?
+dev: how many days have I got to return a jumper / is there a time limit on returns
+test: I'm not sure about the dress yet, how long can I keep it before returning? / returns - how many days? / what's the cut off for sending stuff back
+@ return_how | returns | my orders|label
+train: how do I return something / where do i get a return label / I want to send my jeans back what do I do / how does returning work / need to return an item please help / steps to return a shirt
+dev: what do I need to do to send a parcel back to you / return process?
+test: wanna send these trousers back, how? / where can I print the label for a return / I'd like to give something back, where do I start
+@ return_label | returns | {return_label}
+train: do I have to pay for the return / is returning free / how much does a return cost / who pays return postage / return label price
+dev: are returns free of charge / what do you charge for sending something back
+test: will I be charged for the return label? / cost of sending an item back to you? / is the return postage on me
+@ return_worn | returns | can.?t|cannot|not|no\b|unworn && unworn|tags
+train: can I return something I already wore / I took the tags off, can I still return it / I wore the shirt once can it go back / is it ok to return without tags
+dev: washed it once, can i return it / tags are gone, return possible?
+test: I've already worn the boots outside, can I send them back? / threw away the tags, can I still return the top? / can I return a jumper I wore to a party
+@ refund_time | refunds | {refund_days}
+train: how long does a refund take / when do I get my money back after a return / refund time? / how fast are refunds / when will the money be on my card after you get the parcel
+dev: how many days for a refund / how soon do you pay back
+test: once you have the parcel, when is the money back? / how quick are your refunds / refund - how long till I see it
+@ refund_method | refunds | payment method|same|you used|original|gift card|way you paid
+train: how will I be refunded / where does the refund go / will the refund go to my card / which account do you refund to
+dev: do I get the refund in cash or on my card / refund goes where?
+test: does the money go back to my paypal? I paid with it / how do you pay the refund out / is the refund a voucher or real money
+@ refund_delivery_fee | refunds | delivery|shipping|postage && not|don.?t|no\b|unless|n.t
+train: do I get the shipping cost back too / is delivery refunded when I return / will you refund the postage I paid / do you give back delivery fees
+dev: I return everything, do I get the delivery money too / is the original shipping refunded
+test: if I send it back do I also get the 3.95 delivery back? / shipping costs refundable? / do you return the postage as well
+@ exchange | exchanges | {exchange_days}|choose exchange|swap|exchange
+train: can I swap for a different size / how do exchanges work / I need a bigger size can I exchange / change colour of an item I got / is swapping sizes free / wrong size chosen want another one
+dev: these are too small, can I get a size up instead / exchange possible?
+test: jeans are too tight, can I swap them for a bigger pair? / how can i exchange a jumper for another colour / do you do size swaps
+@ faulty | faulty | report|photo|replacement
+train: my item arrived damaged / the shirt has a hole in it / I received the wrong item / there is a stain on the jeans I just got / zip is broken on arrival / what if something is faulty
+dev: a button was missing when it came / you sent me the wrong colour
+test: my new jacket came with a ripped seam / got someone elses shoes in my box?? / the boots have a scratch straight out of the box
+@ guarantee | faulty | {guarantee_years}[- ]?year|two[- ]year
+train: do you give a guarantee / is there a warranty / how long is the warranty on boots / does the jacket have a guarantee / warranty info
+dev: what warranty do your shoes have / guarantee period?
+test: is there any warranty on your jackets? / the zip broke after half a year, is there a guarantee / how long are clothes guaranteed
+@ delivery_time | delivery | {standard_time}|3-5|3–5
+train: how long does delivery take / when will it arrive if I order today / delivery time? / how many days for shipping / how fast do you ship / how long is standard shipping
+dev: how soon would I get a normal delivery / days until it arrives with standard?
+test: roughly how long does shipping take? / if I order now with normal delivery, how many days / whats the usual delivery time
+@ delivery_cost | delivery | {standard_cost}
+train: how much is delivery / shipping cost? / what do you charge for standard delivery / price of postage / whats the delivery fee
+dev: how much do I pay for shipping / delivery charges?
+test: what does shipping cost with you / how much extra is normal delivery / postage price please
+@ delivery_free | delivery | {free_from}
+train: when is delivery free / how much do I have to spend for free shipping / do you have free shipping / free delivery minimum / does my cart qualify for free shipping
+dev: from what amount do you ship for free / is there free delivery
+test: what do I need to spend to not pay shipping / is shipping ever free? / minimum basket for free delivery
+@ delivery_options | delivery | overnight && pickup
+train: what delivery options do you have / which shipping methods are there / ways to get my order delivered / list delivery choices
+dev: what kinds of shipping can I choose / delivery methods?
+test: what are my options for delivery / which ways of shipping do you offer / show me all the delivery types
+@ overnight_cost | delivery | {overnight_cost}
+train: how much is overnight shipping / price for next day delivery / what does express cost / overnight delivery cost? / cost of next day
+dev: how much for it to come tomorrow / express price
+test: how much extra to have it here tomorrow / next-day shipping, what does it cost? / fee for overnight
+@ overnight_cutoff | delivery | {cutoff}|3 ?pm
+train: until what time can I order for next day delivery / when is the cut off for overnight / latest time to order for tomorrow / order by when for overnight
+dev: by what hour must I order to get it the next day / overnight order deadline
+test: how late can I order and still get overnight? / whats the last moment to order for next day / what time do overnight orders close
+@ pickup | delivery | {pickup_cost}|{pickup_time}|4-6
+train: can I pick up my parcel at a pickup point / do you deliver to parcel shops / how much is a pickup point / can I collect it somewhere
+dev: is there an option to collect the parcel near me / parcel shop delivery?
+test: could I fetch the parcel from a pickup point? / im never home, can it go to a parcel shop / delivery to a collection point possible
+@ abroad | delivery_abroad | germany
+train: do you ship abroad / which countries do you deliver to / international shipping? / do you deliver outside Ireland / shipping to other countries
+dev: can you send to europe / where do you ship to
+test: I live outside Ireland, do you deliver? / what countries can I order from / do you send parcels overseas
+@ abroad_cost | delivery_abroad | {abroad_cost}
+train: how much is shipping to Germany / delivery cost to Austria / price for sending to Belgium / what does shipping to the Netherlands cost
+dev: cost of delivery to Vienna, Austria / shipping fee Germany?
+test: how much would you charge to ship to Berlin, Germany / delivery to Belgium, price? / what's postage to the Netherlands
+@ abroad_no | delivery_abroad | no\b|not|don.?t|can.?t|only
+train: do you ship to the USA / can you deliver to Spain / shipping to Switzerland? / do you send to the UK / delivery to Poland
+dev: can I order to Italy / ship to canada?
+test: do you deliver to Portugal? / I'm in Norway, can I order? / could you send a jacket to Australia
+@ missed | missed_lost | pickup point|next working day|{hold_days}|again
+train: I wasnt home when the parcel came / missed the delivery what now / carrier came but I was out / what happens if im not at home
+dev: nobody was home for the courier, what happens next / missed my parcel
+test: I was at work when the driver rang, will he come again? / what if I miss the delivery / courier left a card, now what
+@ hold | missed_lost | {hold_days}
+train: how long is my parcel kept at the pickup point / how many days to collect the parcel / until when can I pick it up at the parcel shop
+dev: how long does the pickup point keep parcels / im away, how long will it wait at the shop
+test: how many days before the pickup point sends it back? / im on holiday, how long do they hold my parcel / deadline to collect from the pickup point
+@ lost | missed_lost | {lost_days}|lost
+train: my parcel seems lost / tracking hasnt moved for days / what if the package gets lost / tracking is stuck
+dev: package vanished, what do you do / the tracking never updates
+test: when do you count a parcel as lost? / tracking has been the same for over a week / what happens with lost packages
+@ cancel_how | order_changes | my orders && pack|ship
+train: how can I cancel an order / can I still cancel / I changed my mind about an order / cancel order how / until when can I cancel
+dev: is it possible to cancel after ordering / stop an order?
+test: I ordered by mistake, how do I stop it / whats the way to cancel something I ordered / can orders be cancelled
+@ cancel_fee | order_changes | no (?:cancell?ation )?(?:fee|cost|charge)|free|n.t (?:charge|pay|cost)
+train: is there a cancellation fee / do I pay if I cancel / cost of cancelling an order / penalty for cancelling
+dev: does cancelling cost anything / cancel charge?
+test: will you charge me for cancelling? / any fee if I cancel my order / is cancelling free
+@ order_change_how | order_changes | my orders && pack
+train: how can I change my order / I want a different size in an order I just made / add an item to my order / remove something from my order / can I change to overnight delivery after ordering
+dev: how to edit an order I placed / swap an item before it ships
+test: forgot to add socks to my order, can I? / I picked the wrong size a minute ago, can I fix it / how do I take one thing out of my order
+@ address_change | order_changes | ship|my orders
+train: how do I change the delivery address / I entered the wrong address / can I send the order to another address / moved house need to change address on an order
+dev: wrong street on my order how to correct / change where a parcel goes
+test: typed the wrong house number, how do I correct the address / can i still change where the order is going / need the package sent to my office instead
+@ join_orders | order_changes | can.?t|cannot|not|no\b|n.t
+train: can you put my two orders in one parcel / combine orders / ship both orders together / merge my orders please
+dev: I ordered twice, can they come together / join 2 orders?
+test: could both my orders go in one box / can you merge two orders to save shipping / one parcel for two orders possible?
+@ payment_methods | payment | visa && paypal
+train: how can I pay / which payment methods do you take / what cards do you accept / ways to pay / payment options
+dev: what can I pay with / accepted payments
+test: which kinds of payment work in your shop / what are the options for paying / tell me how I could pay
+@ paypal | payment | yes|accept|can|paypal
+train: can I pay with paypal / do you take apple pay / is mastercard ok / do you accept visa / can I pay by bank transfer
+dev: paypal ok? / is bank transfer possible
+test: is it possible to use apple pay / do you guys take mastercard? / may I pay via paypal
+@ cash | payment | no\b|not|don.?t|can.?t
+train: can I pay cash / cash on delivery? / do you take cheques / can I pay with bitcoin / pay the courier in cash
+dev: is cash accepted / crypto payments?
+test: could I just pay cash when it arrives / do you accept a cheque from my gran / pay with ethereum?
+@ klarna | payment | klarna|{klarna_from}|3 parts|three
+train: can I pay in instalments / do you have klarna / buy now pay later / split the payment / pay in parts
+dev: can I spread the cost / installments possible?
+test: can I pay it off in a few parts? / is there buy now pay later / monthly payments an option?
+@ payment_failed | payment_problems | another|try again|limit|details
+train: my payment is declined / card gets rejected / payment didnt go through / cant pay it says error / checkout refuses my card
+dev: my card doesnt work at checkout / payment failed twice
+test: it keeps refusing my card / trying to pay but getting an error every time / payment not accepted, what can I do
+@ invoice_get | invoices | my orders|pdf
+train: I need an invoice / where is my receipt / how do I download the bill / send me an invoice / find invoice for last month
+dev: where do I find a receipt / need a bill for my order
+test: my accountant wants the invoice, where is it? / how do i get a receipt for what I bought / download bill
+@ invoice_vat | invoices | {vat_days}
+train: can you put my company name on the invoice / add VAT number to invoice / invoice needs my business details
+dev: need our company VAT on the bill, till when? / business invoice possible
+test: I bought this for work, can the company name be on the invoice / how long can I still add a VAT number / forgot to put my firm on the invoice
+@ account_create | account | sign up
+train: how do I make an account / register / create account / sign up how / open an account
+dev: I want to join, how do I register / new account
+test: how can I set up a profile with you / where do I register? / making an account - how
+@ guest | account | guest|without|no\b|don.?t
+train: do I need an account to order / can I order as a guest / buy without registering
+dev: must I sign up to buy something / order without account?
+test: can I just buy without making an account / is registering required / do i have to have a login to shop here
+@ signup_problem | account | spam|{confirm_hours}|try|email
+train: I cant register / no confirmation email came / sign up doesnt work / registration error / the confirmation link is dead
+dev: never got the email to confirm my account / signup fails
+test: waiting for the confirmation mail for an hour now / registering doesn't work for me / my activation link says expired
+@ password_reset | account | forgot password|{reset_minutes}
+train: I forgot my password / reset password / cant log in anymore / how to get a new password / lost my pin
+dev: password not working how to renew / locked out forgot pw
+test: can't remember my password, help / how do I choose a new password / i need to get back in but dont know my password
+@ username | account | email
+train: I forgot my username / what is my username / lost my account name
+dev: dont know my user name anymore / username?
+test: which username do I log in with / can you tell me what my user name would be / forgot what name I sign in with
+@ account_edit | account | details
+train: change my phone number / update my email / change my name on the account / edit account info / how do I change my payment card / update my details
+dev: I got married, new surname on my account / got a new phone number
+test: my email changed, where do I update it / correct the spelling of my name in my account / where can I put in my new card
+@ address_save | account | {max_addresses}|details
+train: add a second delivery address / save my work address / set up a shipping address / how many addresses can I have
+dev: store another address in my account / new delivery address for my account
+test: can i keep two addresses saved, home and office / put an extra address on my profile / where do I add a delivery address for next time
+@ account_switch | account | sign out
+train: switch account / use my other account / change to a different account / I have two accounts how to switch
+dev: log in with my other account / swap to second account
+test: how do I get from one account to the other / I'm in my wife's account, how do i use mine / go to another profile
+@ account_delete | account | privacy
+train: delete my account / close my account / I want my data removed / how to cancel my account / erase everything you have about me
+dev: get rid of my account / remove my profile
+test: please tell me how to close my account for good / i want out, how do I delete my profile / wipe my data
+@ club | club | bronze|silver|gold
+train: how do membership levels work / what is Row Club / do you have a loyalty programme / what are the member levels / benefits of gold
+dev: what do silver members get / is there a rewards club
+test: what do I get as a member / explain the club levels please / whats better, silver or gold
+@ club_gold | club | {gold_from}
+train: how do I become gold / how much to spend for gold / when am I a gold member
+dev: what does it take to reach gold / gold level from how much
+test: how far do I need to go to be a gold member / how many euros for gold status / gold requirements?
+@ newsletter | codes | bottom|link
+train: stop the newsletter / unsubscribe / how do I sign up for the newsletter / subscribe to your news / too many emails from you
+dev: dont want your emails any more / get your newsletter
+test: how can I get off your mailing list / I'd like to receive your newsletter / please no more newsletters
+@ code_valid | codes | {code_days}
+train: how long is my promo code valid / when does my discount code expire / promo code expiry / until when can I use my voucher code
+dev: is there an end date on discount codes / code still good?
+test: how much time do I have to use my discount code / when does a promo code run out / how many days does a coupon last
+@ code_first | codes | {news_percent}
+train: do you have a discount for new customers / any promo codes / first order discount / can I get a voucher
+dev: is there a welcome discount / discount for my first purchase
+test: I'm new here, any discount? / got a coupon for me / how can I get money off my first order
+@ price_match | prices | match
+train: do you price match / another shop sells it cheaper / can you match a price / saw it cheaper elsewhere
+dev: its 10 euros less in another shop, can you do that / beat this price?
+test: same jacket is cheaper on another site, can you match it / do you match competitors / found a lower price somewhere else
+@ price_drop | prices | {drop_days}
+train: the price dropped after I bought / its cheaper now than when I ordered / can I get the difference back
+dev: bought yesterday, today its reduced / item went down in price after my order
+test: you lowered the price two days after I paid!! / do i get money back if the price falls after I buy / paid full price and now its less
+@ gift_wrap | gifts | {wrap_cost}
+train: do you gift wrap / how much is gift wrapping / can you wrap it as a present
+dev: its a present, can you pack it nicely / wrapping price
+test: could you wrap the scarf for my mum's birthday / how much for gift paper / cost of gift wrap
+@ gift_card | gifts | {card_max}|{card_years}
+train: do you sell gift cards / how long is a gift card valid / gift voucher amounts / buy a gift card
+dev: whats the biggest gift card / gift card expiry
+test: can I buy a gift card for a friend / do gift cards run out / which amounts do gift cards come in
+@ embroidery | gifts | {embroidery_cost}|€8|8 euro
+train: how much is embroidery / can you put my name on a shirt / name stitched price / personalise a jacket
+dev: cost to have initials on it / can i get a name sewn on
+test: I'd love my daughter's name on the jacket, how much / price for a stitched name / do you do personalised shirts
+@ tailoring | gifts | no\b|not|don.?t|can.?t
+train: do you shorten trousers / can you tailor the jeans / do you do alterations / can you take in a jacket
+dev: could you hem my jeans / alterations service?
+test: need the legs 5 cm shorter, can you do that / do you alter clothes / would you tailor a shirt for me
+@ jacket_wash | care | dry clean
+train: how do I wash the jacket / can the jacket go in the washing machine / is the jacket dry clean only / cleaning a jacket
+dev: jacket care? / may I machine wash the coat jacket
+test: is it safe to put my jacket in the washer / how should jackets be cleaned / washing instructions for a jacket
+@ jeans_wash | care | {jeans_temp}|{jeans_wears}
+train: how do I wash jeans / how often should I wash my jeans / what temperature for jeans / jeans washing tips
+dev: temperature for denim / wash jeans how often
+test: how hot can I wash my jeans / do jeans need washing after each wear / best way to clean denim jeans
+@ shirt_wash | care | {shirt_temp}
+train: how do I wash this shirt / shirt washing temperature / can shirts go in the machine / shirt cleaning instructions
+dev: how hot for shirts / shirt care
+test: at how many degrees do I wash a shirt / my son is messy, how do you clean the shirts / whats the washing temp of your shirts
+@ shrink | care | {shrink}|shrink
+train: will it shrink / do the jeans shrink in the wash / does the shirt get smaller after washing / shrinkage?
+dev: should I size up because of shrinking / do clothes shrink
+test: is the jumper going to shrink / how much smaller does it get after washing / worried it shrinks in the wash
+@ stain | care | cold water|soap|dry clean
+train: how do I get a stain out / remove wine stain / grass stain on jeans / tomato sauce on my shirt
+dev: coffee on my new shirt help / get oil out of jeans
+test: spilled red wine on my shirt, what now / kids put paint on my jeans, how do I clean it / getting rid of a chocolate stain
+@ gum | care | freez
+train: gum on my shoe / remove chewing gum from the sole / stepped in gum with my boots
+dev: chewing gum stuck on boot / how to get gum off
+test: theres gum under my new shoes, how to remove it / stepped into chewing gum / whats the trick for gum on a sole
+@ waterproof | care | not|n.t
+train: are the boots waterproof / can I wear the boots in the rain / do the boots keep water out
+dev: boots ok for snow and rain? / waterproof boots?
+test: will my feet stay dry in these boots / can the boots get wet / are your boots 100% waterproof
+@ size_guide | sizes_stock | size guide|product page
+train: how do I know my size / how long are the legs of the jeans / how wide are the boots / sleeve length of the shirt / size chart
+dev: what size should I take / leg length?
+test: which size fits me, im 180 tall / where are the measurements / is there a table with sizes
+@ stock | sizes_stock | {restock_weeks}|product page|email me
+train: is it in stock / when will it be back in stock / the item is sold out / do you have size M / why is everything sold out
+dev: restock date? / will you get more of these
+test: the boots I want are gone, will they come back / have you got a medium left / sold out again?! when is it back
+@ reserve | sizes_stock | reserv|hold|special|email me|keep
+train: can you reserve a jacket for me / hold an item till friday / can you order one specially for me
+dev: put one aside for me / special order possible
+test: could you keep the boots for me until payday / can you save one in my size / would you order in a size just for me
+@ shop_hours | shop_season | {shop_opens}|{shop_closes}|10|18
+train: when is your shop open / store opening hours / what time does the store close / is the Galway shop open today
+dev: opening times of the shop / till when is the store open on Saturday
+test: what time can I come by the store / when does the shop in galway shut / store hours please
+@ sale_when | shop_season | {sale_start}|{sale_end}|27|20 jan
+train: when is the sale / when does the winter sale start / when does the sale end / next sale?
+dev: how long is the sale on / sale dates
+test: when do your prices go down for winter / last day of the sale? / is there a sale coming up
+@ autumn | shop_season | 1 september|1st september|september 1
+train: when does the autumn collection arrive / when is the fall collection out / new autumn clothes when
+dev: fall drop date / when can I see autumn stuff
+test: when do you get the new autumn things / release date of the fall collection / when is autumn wear in
+@ contact_hours | contact | {team_opens}
+train: when can I reach you / customer service hours / what time are you available / how can I contact support / phone hours
+dev: when does support open / till when can I call
+test: are you reachable in the evening / when is someone there to answer calls / what are the hours of customer service
+@ order_place | website | basket|check ?out
+train: how do I order / want to buy something / help me place an order / how to purchase / ordering steps
+dev: how does buying work here / i want to order two shirts how
+test: first time here, how do I order / explain how I buy an item / how do I get this jacket, what do I click
+@ website_broken | website | reload|cache|browser
+train: the basket doesnt work / search shows wrong things / website is slow / page wont load / cant add items to my cart
+dev: site hangs / checkout button does nothing
+test: cart is empty every time I add something / your search is broken / the page is so slow today
+@ review_leave | website | my orders
+train: how do I write a review / leave feedback for a product / rate an item / where can I review
+dev: want to give the boots 5 stars / post a comment on a product
+test: I love these jeans, where can I say so / how to rate what I bought / leaving a product review
+@ person | - | PERSON
+train: I want to speak to a human / can I talk to someone / this is a complaint / I want to complain about your service / I was charged twice for one order / there's a payment on my card I never made / I will call my lawyer / do you have any jobs / I'm a journalist and want an interview / someone hacked my account / can you sponsor our team / I hurt myself on a zip / your driver damaged my gate / the pickup point says they don't have my parcel / I want to sell your clothes in my shop / my refund is the wrong amount / connect me to an agent / the courier was rude to me / are your clothes made without child labour / can I get a job at the store
+dev: get me a real person / I want to file a complaint / you took the money two times / do you hire students / someone else ordered with my card / is your cotton organic / get me the manager / I have an allergic reaction to the fabric
+test: please let me speak with a member of staff / I'm very unhappy and want to make a formal complaint / my bank shows two payments for the same order / are you looking for shop assistants / I don't recognise this charge from you / the courier drove over my flowers / which factory makes your jeans / we'd like to stock your brand in our store / my skin is red and itchy since I wore the shirt / I'm going to report you to consumer protection / I returned two things but you only paid me for one / can your boss call me back

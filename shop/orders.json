@@ -1,0 +1,4468 @@
+{
+"customers": [
+{
+"id": "C01",
+"name": "Aoife Janssen",
+"level": "Bronze",
+"email": "aoife.janssen@example.com",
+"address": "51 Harbour Road, Cork",
+"phone": "+353 85 555 9779"
+},
+{
+"id": "C02",
+"name": "Ben Visser",
+"level": "Bronze",
+"email": "ben.visser@example.com",
+"address": "75 Harbour Road, Sligo",
+"phone": "+353 85 555 1614"
+},
+{
+"id": "C03",
+"name": "Clara Moran",
+"level": "Silver",
+"email": "clara.moran@example.com",
+"address": "54 Mill Lane, Sligo",
+"phone": "+353 85 555 2486"
+},
+{
+"id": "C04",
+"name": "Daniel Kearney",
+"level": "Silver",
+"email": "daniel.kearney@example.com",
+"address": "8 Mill Lane, Sligo",
+"phone": "+353 85 555 2013"
+},
+{
+"id": "C05",
+"name": "Elena Maes",
+"level": "Gold",
+"email": "elena.maes@example.com",
+"address": "51 Harbour Road, Sligo",
+"phone": "+353 85 555 1763"
+},
+{
+"id": "C06",
+"name": "Finn Kearney",
+"level": "Bronze",
+"email": "finn.kearney@example.com",
+"address": "38 Hazel Avenue, Limerick",
+"phone": "+353 85 555 9858"
+},
+{
+"id": "C07",
+"name": "Greta Visser",
+"level": "Gold",
+"email": "greta.visser@example.com",
+"address": "40 Chapel Street, Cork",
+"phone": "+353 85 555 4078"
+},
+{
+"id": "C08",
+"name": "Hugo Farrell",
+"level": "Bronze",
+"email": "hugo.farrell@example.com",
+"address": "71 Mill Lane, Galway",
+"phone": "+353 85 555 4374"
+},
+{
+"id": "C09",
+"name": "Ines Doyle",
+"level": "Gold",
+"email": "ines.doyle@example.com",
+"address": "55 Quay Street, Athlone",
+"phone": "+353 85 555 8424"
+},
+{
+"id": "C10",
+"name": "Jonas Farrell",
+"level": "Bronze",
+"email": "jonas.farrell@example.com",
+"address": "32 Chapel Street, Sligo",
+"phone": "+353 85 555 2341"
+},
+{
+"id": "C11",
+"name": "Katja Maes",
+"level": "Bronze",
+"email": "katja.maes@example.com",
+"address": "68 Bridge Street, Ennis",
+"phone": "+353 85 555 8353"
+},
+{
+"id": "C12",
+"name": "Liam Walsh",
+"level": "Gold",
+"email": "liam.walsh@example.com",
+"address": "10 Mill Lane, Kilkenny",
+"phone": "+353 85 555 3702"
+},
+{
+"id": "C13",
+"name": "Mara Janssen",
+"level": "Bronze",
+"email": "mara.janssen@example.com",
+"address": "120 Bridge Street, Kilkenny",
+"phone": "+353 85 555 1642"
+},
+{
+"id": "C14",
+"name": "Niall Moran",
+"level": "Gold",
+"email": "niall.moran@example.com",
+"address": "74 Quay Street, Ennis",
+"phone": "+353 85 555 6737"
+},
+{
+"id": "C15",
+"name": "Orla Tobin",
+"level": "Silver",
+"email": "orla.tobin@example.com",
+"address": "75 Bridge Street, Cork",
+"phone": "+353 85 555 2533"
+},
+{
+"id": "C16",
+"name": "Pavel Brandt",
+"level": "Silver",
+"email": "pavel.brandt@example.com",
+"address": "90 Mill Lane, Galway",
+"phone": "+353 85 555 6072"
+},
+{
+"id": "C17",
+"name": "Quinn Maes",
+"level": "Silver",
+"email": "quinn.maes@example.com",
+"address": "37 Hazel Avenue, Ennis",
+"phone": "+353 85 555 1369"
+},
+{
+"id": "C18",
+"name": "Rosa Claes",
+"level": "Bronze",
+"email": "rosa.claes@example.com",
+"address": "22 Mill Lane, Athlone",
+"phone": "+353 85 555 1965"
+},
+{
+"id": "C19",
+"name": "Sean Peeters",
+"level": "Bronze",
+"email": "sean.peeters@example.com",
+"address": "17 Orchard Close, Kilkenny",
+"phone": "+353 85 555 7405"
+},
+{
+"id": "C20",
+"name": "Tilda Doyle",
+"level": "Bronze",
+"email": "tilda.doyle@example.com",
+"address": "22 Bridge Street, Kilkenny",
+"phone": "+353 85 555 5552"
+},
+{
+"id": "C21",
+"name": "Una Daly",
+"level": "Silver",
+"email": "una.daly@example.com",
+"address": "111 Station Road, Kilkenny",
+"phone": "+353 85 555 6878"
+},
+{
+"id": "C22",
+"name": "Victor Huber",
+"level": "Bronze",
+"email": "victor.huber@example.com",
+"address": "20 Mill Lane, Limerick",
+"phone": "+353 85 555 3478"
+},
+{
+"id": "C23",
+"name": "Wanda Quigley",
+"level": "Bronze",
+"email": "wanda.quigley@example.com",
+"address": "2 Bridge Street, Limerick",
+"phone": "+353 85 555 5304"
+},
+{
+"id": "C24",
+"name": "Xaver Walsh",
+"level": "Bronze",
+"email": "xaver.walsh@example.com",
+"address": "19 Hazel Avenue, Ennis",
+"phone": "+353 85 555 6220"
+},
+{
+"id": "C25",
+"name": "Yara Daly",
+"level": "Gold",
+"email": "yara.daly@example.com",
+"address": "80 Harbour Road, Athlone",
+"phone": "+353 85 555 7428"
+},
+{
+"id": "C26",
+"name": "Zoe Huber",
+"level": "Silver",
+"email": "zoe.huber@example.com",
+"address": "51 Mill Lane, Athlone",
+"phone": "+353 85 555 7560"
+},
+{
+"id": "C27",
+"name": "Anton Keller",
+"level": "Bronze",
+"email": "anton.keller@example.com",
+"address": "9 Orchard Close, Athlone",
+"phone": "+353 85 555 3659"
+},
+{
+"id": "C28",
+"name": "Bridget Visser",
+"level": "Bronze",
+"email": "bridget.visser@example.com",
+"address": "77 Harbour Road, Cork",
+"phone": "+353 85 555 1003"
+},
+{
+"id": "C29",
+"name": "Cian Maes",
+"level": "Bronze",
+"email": "cian.maes@example.com",
+"address": "69 Mill Lane, Ennis",
+"phone": "+353 85 555 1417"
+},
+{
+"id": "C30",
+"name": "Dora Moran",
+"level": "Bronze",
+"email": "dora.moran@example.com",
+"address": "79 Hazel Avenue, Limerick",
+"phone": "+353 85 555 5132"
+},
+{
+"id": "C31",
+"name": "Emil Farrell",
+"level": "Gold",
+"email": "emil.farrell@example.com",
+"address": "47 Bridge Street, Cork",
+"phone": "+353 85 555 2889"
+},
+{
+"id": "C32",
+"name": "Freya Doyle",
+"level": "Silver",
+"email": "freya.doyle@example.com",
+"address": "62 Bridge Street, Dublin",
+"phone": "+353 85 555 2407"
+},
+{
+"id": "C33",
+"name": "Gavin Daly",
+"level": "Bronze",
+"email": "gavin.daly@example.com",
+"address": "96 Quay Street, Dublin",
+"phone": "+353 85 555 8841"
+},
+{
+"id": "C34",
+"name": "Hanna Novak",
+"level": "Gold",
+"email": "hanna.novak@example.com",
+"address": "3 Orchard Close, Ennis",
+"phone": "+353 85 555 3401"
+},
+{
+"id": "C35",
+"name": "Ivo Kearney",
+"level": "Bronze",
+"email": "ivo.kearney@example.com",
+"address": "98 Station Road, Cork",
+"phone": "+353 85 555 5278"
+},
+{
+"id": "C36",
+"name": "Jill Fischer",
+"level": "Bronze",
+"email": "jill.fischer@example.com",
+"address": "117 Chapel Street, Ennis",
+"phone": "+353 85 555 4650"
+},
+{
+"id": "C37",
+"name": "Karl Kearney",
+"level": "Gold",
+"email": "karl.kearney@example.com",
+"address": "100 Quay Street, Sligo",
+"phone": "+353 85 555 4197"
+},
+{
+"id": "C38",
+"name": "Lena Quigley",
+"level": "Silver",
+"email": "lena.quigley@example.com",
+"address": "95 Orchard Close, Sligo",
+"phone": "+353 85 555 9480"
+},
+{
+"id": "C39",
+"name": "Milo Doyle",
+"level": "Bronze",
+"email": "milo.doyle@example.com",
+"address": "94 Harbour Road, Galway",
+"phone": "+353 85 555 5577"
+},
+{
+"id": "C40",
+"name": "Nora Doyle",
+"level": "Bronze",
+"email": "nora.doyle@example.com",
+"address": "25 Quay Street, Athlone",
+"phone": "+353 85 555 6726"
+}
+],
+"orders": [
+{
+"id": "HR-67793",
+"customer": "C01",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "110.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-30556",
+"customer": "C02",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "182.60",
+"delivered": "2026-12-06",
+"shipped": "2026-12-03",
+"placed": "2026-12-01",
+"returned": "2026-12-12",
+"refund": "182.60"
+},
+{
+"id": "HR-48896",
+"customer": "C03",
+"status": "packed",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "33.60",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-33389",
+"customer": "C04",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Silk scarf",
+"price": "24.50",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "103.50",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24"
+},
+{
+"id": "HR-49733",
+"customer": "C05",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "203.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-81614",
+"customer": "C06",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Wool jumper",
+"price": "44.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "48.75",
+"delivered": "2026-12-02",
+"shipped": "2026-11-29",
+"placed": "2026-11-27"
+},
+{
+"id": "HR-45782",
+"customer": "C07",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "54.00",
+"delivered": "2026-11-21",
+"shipped": "2026-11-18",
+"placed": "2026-11-16",
+"returned": "2026-12-07",
+"refund": "54.00",
+"refunded": "2026-12-10"
+},
+{
+"id": "HR-64267",
+"customer": "C08",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Denim jacket",
+"price": "68.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "72.55",
+"delivered": "2026-10-26",
+"shipped": "2026-10-23",
+"placed": "2026-10-21"
+},
+{
+"id": "HR-46787",
+"customer": "C09",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Rain jacket",
+"price": "77.00",
+"sale": true,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "77.00",
+"placed": "2026-12-10",
+"shipped": "2026-12-12",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-83262",
+"customer": "C10",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "57.95",
+"delivered": "2026-11-27",
+"shipped": "2026-11-24",
+"placed": "2026-11-22",
+"returned": "2026-12-12",
+"refund": "54.00"
+},
+{
+"id": "HR-20250",
+"customer": "C11",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "83.30",
+"delivered": "2026-12-12",
+"shipped": "2026-12-09",
+"placed": "2026-12-07"
+},
+{
+"id": "HR-82845",
+"customer": "C12",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "149.00",
+"delivered": "2026-11-22",
+"shipped": "2026-11-19",
+"placed": "2026-11-17"
+},
+{
+"id": "HR-65089",
+"customer": "C13",
+"status": "packed",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "85.00",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-31112",
+"customer": "C14",
+"status": "packed",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Leather boots",
+"price": "94.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "94.50",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-35716",
+"customer": "C15",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "50.40",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "162.40",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-70926",
+"customer": "C16",
+"status": "shipped",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "33.60",
+"placed": "2026-12-11",
+"shipped": "2026-12-13",
+"eta": "2026-12-16"
+},
+{
+"id": "HR-46125",
+"customer": "C17",
+"status": "returned",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "54.00",
+"delivered": "2026-11-28",
+"shipped": "2026-11-25",
+"placed": "2026-11-23",
+"returned": "2026-12-14",
+"refund": "54.00"
+},
+{
+"id": "HR-82656",
+"customer": "C18",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "75.95",
+"delivered": "2026-12-04",
+"shipped": "2026-12-01",
+"placed": "2026-11-29",
+"returned": "2026-12-08",
+"refund": "72.00",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-43399",
+"customer": "C19",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "75.95",
+"delivered": "2026-10-12",
+"shipped": "2026-10-09",
+"placed": "2026-10-07"
+},
+{
+"id": "HR-76875",
+"customer": "C20",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "44.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "62.75",
+"delivered": "2026-11-28",
+"shipped": "2026-11-25",
+"placed": "2026-11-23",
+"returned": "2026-12-12",
+"refund": "58.80"
+},
+{
+"id": "HR-63583",
+"customer": "C21",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "83.30",
+"delivered": "2026-11-01",
+"shipped": "2026-10-29",
+"placed": "2026-10-27"
+},
+{
+"id": "HR-31370",
+"customer": "C22",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "104.30",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "198.30",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-71883",
+"customer": "C23",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "153.30",
+"delivered": "2026-11-20",
+"shipped": "2026-11-17",
+"placed": "2026-11-15",
+"returned": "2026-12-08",
+"refund": "153.30",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-80707",
+"customer": "C24",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "75.95",
+"delivered": "2026-09-26",
+"shipped": "2026-09-23",
+"placed": "2026-09-21"
+},
+{
+"id": "HR-72610",
+"customer": "C25",
+"status": "refunded",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "64.00",
+"delivered": "2026-11-24",
+"shipped": "2026-11-21",
+"placed": "2026-11-19",
+"returned": "2026-12-08",
+"refund": "64.00",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-31130",
+"customer": "C26",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Denim jacket",
+"price": "68.60",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "226.60",
+"placed": "2026-12-10",
+"shipped": "2026-12-12",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-40821",
+"customer": "C27",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Silk scarf",
+"price": "24.50",
+"sale": true,
+"embroidered": true
+},
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "193.10",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24"
+},
+{
+"id": "HR-42282",
+"customer": "C28",
+"status": "shipped",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": true
+},
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "205.00",
+"placed": "2026-12-10",
+"shipped": "2026-12-12",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-36651",
+"customer": "C29",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "75.95",
+"delivered": "2026-12-06",
+"shipped": "2026-12-03",
+"placed": "2026-12-01"
+},
+{
+"id": "HR-23610",
+"customer": "C30",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "79.00",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24"
+},
+{
+"id": "HR-39811",
+"customer": "C31",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Slim jeans",
+"price": "59.50",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "104.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "217.80",
+"delivered": "2026-10-19",
+"shipped": "2026-10-16",
+"placed": "2026-10-14"
+},
+{
+"id": "HR-80994",
+"customer": "C32",
+"status": "refunded",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "9.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "226.80",
+"delivered": "2026-11-25",
+"shipped": "2026-11-22",
+"placed": "2026-11-20",
+"returned": "2026-12-08",
+"refund": "226.80",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-39159",
+"customer": "C33",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Leather boots",
+"price": "94.50",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "188.50",
+"delivered": "2026-11-01",
+"shipped": "2026-10-29",
+"placed": "2026-10-27"
+},
+{
+"id": "HR-82174",
+"customer": "C34",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "135.00",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24"
+},
+{
+"id": "HR-65928",
+"customer": "C35",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "9.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "200.80",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-40435",
+"customer": "C36",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Straight jeans",
+"price": "55.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "59.25",
+"delivered": "2026-12-03",
+"shipped": "2026-11-30",
+"placed": "2026-11-28",
+"returned": "2026-12-07",
+"refund": "55.30",
+"refunded": "2026-12-10"
+},
+{
+"id": "HR-37168",
+"customer": "C37",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Merino socks",
+"price": "9.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "9.80",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-22804",
+"customer": "C38",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "50.40",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "98.00",
+"delivered": "2026-12-12",
+"shipped": "2026-12-09",
+"placed": "2026-12-07"
+},
+{
+"id": "HR-21866",
+"customer": "C39",
+"status": "received",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "284.80",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-33470",
+"customer": "C40",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "282.80",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-89020",
+"customer": "C01",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "67.95",
+"delivered": "2026-11-12",
+"shipped": "2026-11-09",
+"placed": "2026-11-07"
+},
+{
+"id": "HR-38251",
+"customer": "C02",
+"status": "packed",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "149.00",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-76860",
+"customer": "C03",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "35.00",
+"delivered": "2026-12-02",
+"shipped": "2026-11-29",
+"placed": "2026-11-27"
+},
+{
+"id": "HR-45533",
+"customer": "C04",
+"status": "refunded",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Leather boots",
+"price": "94.50",
+"sale": true,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "94.50",
+"delivered": "2026-12-02",
+"shipped": "2026-11-29",
+"placed": "2026-11-27",
+"returned": "2026-12-07",
+"refund": "94.50",
+"refunded": "2026-12-10"
+},
+{
+"id": "HR-47661",
+"customer": "C05",
+"status": "received",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "135.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-23669",
+"customer": "C06",
+"status": "packed",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "164.00",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-53008",
+"customer": "C07",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "33.60",
+"delivered": "2026-11-26",
+"shipped": "2026-11-23",
+"placed": "2026-11-21"
+},
+{
+"id": "HR-47889",
+"customer": "C08",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "9.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "256.80",
+"delivered": "2026-11-30",
+"shipped": "2026-11-27",
+"placed": "2026-11-25",
+"returned": "2026-12-13",
+"refund": "256.80"
+},
+{
+"id": "HR-58399",
+"customer": "C09",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "54.00",
+"delivered": "2026-10-19",
+"shipped": "2026-10-16",
+"placed": "2026-10-14"
+},
+{
+"id": "HR-85688",
+"customer": "C10",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "83.30",
+"delivered": "2026-11-28",
+"shipped": "2026-11-25",
+"placed": "2026-11-23",
+"returned": "2026-12-14",
+"refund": "83.30"
+},
+{
+"id": "HR-51527",
+"customer": "C11",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "68.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "217.60",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-62728",
+"customer": "C12",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "64.00",
+"delivered": "2026-10-26",
+"shipped": "2026-10-23",
+"placed": "2026-10-21"
+},
+{
+"id": "HR-53995",
+"customer": "C13",
+"status": "refunded",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "308.00",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24",
+"returned": "2026-12-08",
+"refund": "308.00",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-74920",
+"customer": "C14",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "15.40",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "15.40",
+"delivered": "2026-12-02",
+"shipped": "2026-11-29",
+"placed": "2026-11-27"
+},
+{
+"id": "HR-37180",
+"customer": "C15",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "15.40",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Rain jacket",
+"price": "77.00",
+"sale": true,
+"embroidered": true
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "190.40",
+"delivered": "2026-11-23",
+"shipped": "2026-11-20",
+"placed": "2026-11-18",
+"returned": "2026-12-13",
+"refund": "190.40"
+},
+{
+"id": "HR-27982",
+"customer": "C16",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "135.00",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24",
+"returned": "2026-12-10",
+"refund": "135.00",
+"refunded": "2026-12-13"
+},
+{
+"id": "HR-66371",
+"customer": "C17",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "104.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "202.30",
+"delivered": "2026-12-06",
+"shipped": "2026-12-03",
+"placed": "2026-12-01"
+},
+{
+"id": "HR-80052",
+"customer": "C18",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "168.60",
+"delivered": "2026-12-09",
+"shipped": "2026-12-06",
+"placed": "2026-12-04"
+},
+{
+"id": "HR-87732",
+"customer": "C19",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "119.00",
+"delivered": "2026-11-22",
+"shipped": "2026-11-19",
+"placed": "2026-11-17",
+"returned": "2026-12-08",
+"refund": "119.00",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-75132",
+"customer": "C20",
+"status": "received",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Wool jumper",
+"price": "44.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "48.75",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-85752",
+"customer": "C21",
+"status": "packed",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "221.80",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-37139",
+"customer": "C22",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "38.95",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-89707",
+"customer": "C23",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "38.95",
+"delivered": "2026-10-19",
+"shipped": "2026-10-16",
+"placed": "2026-10-14"
+},
+{
+"id": "HR-39901",
+"customer": "C24",
+"status": "refunded",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Leather boots",
+"price": "94.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "94.50",
+"delivered": "2026-12-02",
+"shipped": "2026-11-29",
+"placed": "2026-11-27",
+"returned": "2026-12-10",
+"refund": "94.50",
+"refunded": "2026-12-13"
+},
+{
+"id": "HR-88617",
+"customer": "C25",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": true
+},
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "313.00",
+"placed": "2026-12-11",
+"shipped": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-86918",
+"customer": "C26",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "64.00",
+"delivered": "2026-12-09",
+"shipped": "2026-12-06",
+"placed": "2026-12-04"
+},
+{
+"id": "HR-22451",
+"customer": "C27",
+"status": "packed",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Merino socks",
+"price": "9.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Rain jacket",
+"price": "77.00",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "165.80",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-77688",
+"customer": "C28",
+"status": "shipped",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Straight jeans",
+"price": "55.30",
+"sale": true,
+"embroidered": true
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "77.30",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-44000",
+"customer": "C29",
+"status": "shipped",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "99.00",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-20515",
+"customer": "C30",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "110.00",
+"delivered": "2026-12-12",
+"shipped": "2026-12-09",
+"placed": "2026-12-07"
+},
+{
+"id": "HR-39634",
+"customer": "C31",
+"status": "returned",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Denim jacket",
+"price": "68.60",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": true
+},
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "195.60",
+"delivered": "2026-12-05",
+"shipped": "2026-12-02",
+"placed": "2026-11-30",
+"returned": "2026-12-12",
+"refund": "195.60"
+},
+{
+"id": "HR-42589",
+"customer": "C32",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "208.80",
+"delivered": "2026-12-06",
+"shipped": "2026-12-03",
+"placed": "2026-12-01"
+},
+{
+"id": "HR-38554",
+"customer": "C33",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Silk scarf",
+"price": "24.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "192.80",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-82061",
+"customer": "C34",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "64.00",
+"delivered": "2026-10-26",
+"shipped": "2026-10-23",
+"placed": "2026-10-21"
+},
+{
+"id": "HR-35772",
+"customer": "C35",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "17.95",
+"delivered": "2026-10-19",
+"shipped": "2026-10-16",
+"placed": "2026-10-14"
+},
+{
+"id": "HR-28094",
+"customer": "C36",
+"status": "shipped",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Slim jeans",
+"price": "59.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "63.45",
+"placed": "2026-12-11",
+"shipped": "2026-12-13",
+"eta": "2026-12-16"
+},
+{
+"id": "HR-62727",
+"customer": "C37",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "177.00",
+"delivered": "2026-11-12",
+"shipped": "2026-11-09",
+"placed": "2026-11-07"
+},
+{
+"id": "HR-87941",
+"customer": "C38",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "98.00",
+"delivered": "2026-11-24",
+"shipped": "2026-11-21",
+"placed": "2026-11-19",
+"returned": "2026-12-09",
+"refund": "98.00",
+"refunded": "2026-12-12"
+},
+{
+"id": "HR-89563",
+"customer": "C39",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Straight jeans",
+"price": "55.30",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "218.30",
+"delivered": "2026-11-07",
+"shipped": "2026-11-04",
+"placed": "2026-11-02"
+},
+{
+"id": "HR-83240",
+"customer": "C40",
+"status": "packed",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "284.00",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-33907",
+"customer": "C01",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Rain jacket",
+"price": "77.00",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "99.00",
+"delivered": "2026-11-01",
+"shipped": "2026-10-29",
+"placed": "2026-10-27"
+},
+{
+"id": "HR-27447",
+"customer": "C02",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Slim jeans",
+"price": "59.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "63.45",
+"delivered": "2026-11-22",
+"shipped": "2026-11-19",
+"placed": "2026-11-17"
+},
+{
+"id": "HR-52570",
+"customer": "C03",
+"status": "returned",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "79.00",
+"delivered": "2026-12-05",
+"shipped": "2026-12-02",
+"placed": "2026-11-30",
+"returned": "2026-12-14",
+"refund": "79.00"
+},
+{
+"id": "HR-45074",
+"customer": "C04",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "70.00",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-56296",
+"customer": "C05",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Straight jeans",
+"price": "55.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "55.30",
+"delivered": "2026-10-26",
+"shipped": "2026-10-23",
+"placed": "2026-10-21"
+},
+{
+"id": "HR-25531",
+"customer": "C06",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "41.75",
+"placed": "2026-12-11",
+"shipped": "2026-12-13",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-32811",
+"customer": "C07",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "89.00",
+"delivered": "2026-12-06",
+"shipped": "2026-12-03",
+"placed": "2026-12-01"
+},
+{
+"id": "HR-86547",
+"customer": "C08",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Leather boots",
+"price": "94.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "94.50",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-79267",
+"customer": "C09",
+"status": "received",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Leather boots",
+"price": "94.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "94.50",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-23652",
+"customer": "C10",
+"status": "shipped",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "149.00",
+"placed": "2026-12-10",
+"shipped": "2026-12-12",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-28305",
+"customer": "C11",
+"status": "received",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "50.40",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "136.20",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-78097",
+"customer": "C12",
+"status": "received",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "186.80",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-62678",
+"customer": "C13",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "75.95",
+"delivered": "2026-11-22",
+"shipped": "2026-11-19",
+"placed": "2026-11-17"
+},
+{
+"id": "HR-86263",
+"customer": "C14",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "236.00",
+"delivered": "2026-12-12",
+"shipped": "2026-12-09",
+"placed": "2026-12-07"
+},
+{
+"id": "HR-87130",
+"customer": "C15",
+"status": "returned",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "99.00",
+"delivered": "2026-12-05",
+"shipped": "2026-12-02",
+"placed": "2026-11-30",
+"returned": "2026-12-14",
+"refund": "99.00"
+},
+{
+"id": "HR-46136",
+"customer": "C16",
+"status": "packed",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Straight jeans",
+"price": "55.30",
+"sale": true,
+"embroidered": true
+},
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "127.30",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-56331",
+"customer": "C17",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "110.00",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-79289",
+"customer": "C18",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Slim jeans",
+"price": "59.50",
+"sale": true,
+"embroidered": true
+}
+],
+"delivery_cost": "3.95",
+"total": "63.45",
+"delivered": "2026-12-04",
+"shipped": "2026-12-01",
+"placed": "2026-11-29",
+"returned": "2026-12-12",
+"refund": "59.50"
+},
+{
+"id": "HR-86605",
+"customer": "C19",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "51.95",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24"
+},
+{
+"id": "HR-89898",
+"customer": "C20",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Wool jumper",
+"price": "44.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "142.80",
+"delivered": "2026-11-26",
+"shipped": "2026-11-23",
+"placed": "2026-11-21"
+},
+{
+"id": "HR-82657",
+"customer": "C21",
+"status": "refunded",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "15.40",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "214.40",
+"delivered": "2026-12-04",
+"shipped": "2026-12-01",
+"placed": "2026-11-29",
+"returned": "2026-12-08",
+"refund": "214.40",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-86552",
+"customer": "C22",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "149.00",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-52460",
+"customer": "C23",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "119.00",
+"delivered": "2026-11-20",
+"shipped": "2026-11-17",
+"placed": "2026-11-15",
+"returned": "2026-12-08",
+"refund": "119.00",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-88578",
+"customer": "C24",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "83.30",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-54025",
+"customer": "C25",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "183.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-46553",
+"customer": "C26",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "157.00",
+"delivered": "2026-11-18",
+"shipped": "2026-11-15",
+"placed": "2026-11-13"
+},
+{
+"id": "HR-78658",
+"customer": "C27",
+"status": "shipped",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "133.00",
+"placed": "2026-12-11",
+"shipped": "2026-12-13",
+"eta": "2026-12-16"
+},
+{
+"id": "HR-37974",
+"customer": "C28",
+"status": "refunded",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "79.00",
+"delivered": "2026-11-29",
+"shipped": "2026-11-26",
+"placed": "2026-11-24",
+"returned": "2026-12-09",
+"refund": "79.00",
+"refunded": "2026-12-12"
+},
+{
+"id": "HR-74609",
+"customer": "C29",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "85.00",
+"delivered": "2026-11-26",
+"shipped": "2026-11-23",
+"placed": "2026-11-21"
+},
+{
+"id": "HR-35941",
+"customer": "C30",
+"status": "shipped",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "149.00",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-16"
+},
+{
+"id": "HR-71427",
+"customer": "C31",
+"status": "packed",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "79.00",
+"placed": "2026-12-13",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-77949",
+"customer": "C32",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "104.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "104.30",
+"delivered": "2026-12-12",
+"shipped": "2026-12-09",
+"placed": "2026-12-07"
+},
+{
+"id": "HR-61416",
+"customer": "C33",
+"status": "received",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "25.95",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-29508",
+"customer": "C34",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "50.40",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "50.40",
+"placed": "2026-12-10",
+"shipped": "2026-12-12",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-51541",
+"customer": "C35",
+"status": "returned",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "41.75",
+"delivered": "2026-11-28",
+"shipped": "2026-11-25",
+"placed": "2026-11-23",
+"returned": "2026-12-12",
+"refund": "37.80"
+},
+{
+"id": "HR-76143",
+"customer": "C36",
+"status": "packed",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "50.40",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": true
+},
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "214.40",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-29584",
+"customer": "C37",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "261.00",
+"delivered": "2026-11-07",
+"shipped": "2026-11-04",
+"placed": "2026-11-02"
+},
+{
+"id": "HR-47877",
+"customer": "C38",
+"status": "refunded",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "140.00",
+"delivered": "2026-12-01",
+"shipped": "2026-11-28",
+"placed": "2026-11-26",
+"returned": "2026-12-07",
+"refund": "140.00",
+"refunded": "2026-12-10"
+},
+{
+"id": "HR-59685",
+"customer": "C39",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "PayPal",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "104.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "104.30",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-36036",
+"customer": "C40",
+"status": "packed",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Silk scarf",
+"price": "24.50",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "173.50",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-40243",
+"customer": "C01",
+"status": "returned",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "79.00",
+"delivered": "2026-11-30",
+"shipped": "2026-11-27",
+"placed": "2026-11-25",
+"returned": "2026-12-13",
+"refund": "79.00"
+},
+{
+"id": "HR-67996",
+"customer": "C02",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "15.40",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "283.40",
+"delivered": "2026-11-01",
+"shipped": "2026-10-29",
+"placed": "2026-10-27"
+},
+{
+"id": "HR-38740",
+"customer": "C03",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "150.00",
+"delivered": "2026-12-09",
+"shipped": "2026-12-06",
+"placed": "2026-12-04"
+},
+{
+"id": "HR-53175",
+"customer": "C04",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "132.60",
+"delivered": "2026-12-12",
+"shipped": "2026-12-09",
+"placed": "2026-12-07"
+},
+{
+"id": "HR-37990",
+"customer": "C05",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "33.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "68.60",
+"delivered": "2026-10-19",
+"shipped": "2026-10-16",
+"placed": "2026-10-14"
+},
+{
+"id": "HR-81307",
+"customer": "C06",
+"status": "shipped",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "38.95",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-48781",
+"customer": "C07",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "15.40",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "15.40",
+"delivered": "2026-11-01",
+"shipped": "2026-10-29",
+"placed": "2026-10-27"
+},
+{
+"id": "HR-32337",
+"customer": "C08",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "220.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-72200",
+"customer": "C09",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "22.00",
+"delivered": "2026-12-01",
+"shipped": "2026-11-28",
+"placed": "2026-11-26",
+"returned": "2026-12-08",
+"refund": "22.00",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-83866",
+"customer": "C10",
+"status": "refunded",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "229.00",
+"delivered": "2026-11-25",
+"shipped": "2026-11-22",
+"placed": "2026-11-20",
+"returned": "2026-12-10",
+"refund": "229.00",
+"refunded": "2026-12-13"
+},
+{
+"id": "HR-41337",
+"customer": "C11",
+"status": "received",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "3.95",
+"total": "65.95",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-49322",
+"customer": "C12",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "217.00",
+"placed": "2026-12-11",
+"shipped": "2026-12-13",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-41163",
+"customer": "C13",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "247.00",
+"delivered": "2026-11-12",
+"shipped": "2026-11-09",
+"placed": "2026-11-07"
+},
+{
+"id": "HR-76560",
+"customer": "C14",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Denim jacket",
+"price": "68.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "68.60",
+"delivered": "2026-12-06",
+"shipped": "2026-12-03",
+"placed": "2026-12-01"
+},
+{
+"id": "HR-87581",
+"customer": "C15",
+"status": "packed",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Silk scarf",
+"price": "24.50",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "110.50",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-72928",
+"customer": "C16",
+"status": "returned",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Slim jeans",
+"price": "59.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "59.50",
+"delivered": "2026-12-01",
+"shipped": "2026-11-28",
+"placed": "2026-11-26",
+"returned": "2026-12-14",
+"refund": "59.50"
+},
+{
+"id": "HR-64448",
+"customer": "C17",
+"status": "shipped",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "37.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "37.80",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-75217",
+"customer": "C18",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "98.00",
+"sale": false,
+"embroidered": true
+},
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "272.00",
+"delivered": "2026-12-09",
+"shipped": "2026-12-06",
+"placed": "2026-12-04"
+},
+{
+"id": "HR-45656",
+"customer": "C19",
+"status": "returned",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "166.00",
+"delivered": "2026-12-03",
+"shipped": "2026-11-30",
+"placed": "2026-11-28",
+"returned": "2026-12-14",
+"refund": "166.00"
+},
+{
+"id": "HR-66742",
+"customer": "C20",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Leather boots",
+"price": "94.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "94.50",
+"delivered": "2026-12-03",
+"shipped": "2026-11-30",
+"placed": "2026-11-28",
+"returned": "2026-12-10",
+"refund": "94.50",
+"refunded": "2026-12-13"
+},
+{
+"id": "HR-61749",
+"customer": "C21",
+"status": "delivered",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "285.00",
+"delivered": "2026-10-26",
+"shipped": "2026-10-23",
+"placed": "2026-10-21"
+},
+{
+"id": "HR-32084",
+"customer": "C22",
+"status": "shipped",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "76.00",
+"placed": "2026-12-12",
+"shipped": "2026-12-14",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-67966",
+"customer": "C23",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Flannel shirt",
+"price": "54.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "57.95",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-22553",
+"customer": "C24",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "64.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Denim jacket",
+"price": "68.60",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "167.60",
+"delivered": "2026-11-26",
+"shipped": "2026-11-23",
+"placed": "2026-11-21"
+},
+{
+"id": "HR-64299",
+"customer": "C25",
+"status": "shipped",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "232.30",
+"placed": "2026-12-10",
+"shipped": "2026-12-12",
+"eta": "2026-12-18"
+},
+{
+"id": "HR-80118",
+"customer": "C26",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "35.00",
+"delivered": "2026-09-26",
+"shipped": "2026-09-23",
+"placed": "2026-09-21"
+},
+{
+"id": "HR-77731",
+"customer": "C27",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Apple Pay",
+"items": [
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Merino socks",
+"price": "9.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Slim jeans",
+"price": "85.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "129.80",
+"delivered": "2026-10-12",
+"shipped": "2026-10-09",
+"placed": "2026-10-07"
+},
+{
+"id": "HR-22370",
+"customer": "C28",
+"status": "received",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "149.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-70376",
+"customer": "C29",
+"status": "delivered",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Slim jeans",
+"price": "59.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "208.50",
+"delivered": "2026-10-26",
+"shipped": "2026-10-23",
+"placed": "2026-10-21"
+},
+{
+"id": "HR-63450",
+"customer": "C30",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Ankle boots",
+"price": "119.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "15.40",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "182.40",
+"delivered": "2026-10-12",
+"shipped": "2026-10-09",
+"placed": "2026-10-07"
+},
+{
+"id": "HR-87821",
+"customer": "C31",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Slim jeans",
+"price": "59.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "59.50",
+"delivered": "2026-10-26",
+"shipped": "2026-10-23",
+"placed": "2026-10-21"
+},
+{
+"id": "HR-58725",
+"customer": "C32",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Merino socks",
+"price": "9.80",
+"sale": true,
+"embroidered": false
+},
+{
+"name": "Cotton T-shirt",
+"price": "22.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Straight jeans",
+"price": "79.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "110.80",
+"delivered": "2026-12-09",
+"shipped": "2026-12-06",
+"placed": "2026-12-04"
+},
+{
+"id": "HR-87143",
+"customer": "C33",
+"status": "shipped",
+"method": "standard",
+"carrier": "An Post",
+"payment": "Visa",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": true
+},
+{
+"name": "Cotton T-shirt",
+"price": "15.40",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "164.40",
+"placed": "2026-12-10",
+"shipped": "2026-12-12",
+"eta": "2026-12-17"
+},
+{
+"id": "HR-28426",
+"customer": "C34",
+"status": "delivered",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Ankle boots",
+"price": "83.30",
+"sale": true,
+"embroidered": true
+},
+{
+"name": "Silk scarf",
+"price": "24.50",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "155.80",
+"delivered": "2026-12-09",
+"shipped": "2026-12-06",
+"placed": "2026-12-04"
+},
+{
+"id": "HR-34791",
+"customer": "C35",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Visa",
+"items": [
+{
+"name": "Rain jacket",
+"price": "110.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Corduroy trousers",
+"price": "72.00",
+"sale": false,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "182.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-49957",
+"customer": "C36",
+"status": "packed",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Denim jacket",
+"price": "68.60",
+"sale": true,
+"embroidered": true
+},
+{
+"name": "Silk scarf",
+"price": "35.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "103.60",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-33733",
+"customer": "C37",
+"status": "refunded",
+"method": "standard",
+"carrier": "DPD",
+"payment": "PayPal",
+"items": [
+{
+"name": "Corduroy trousers",
+"price": "50.40",
+"sale": true,
+"embroidered": true
+}
+],
+"delivery_cost": "0.00",
+"total": "50.40",
+"delivered": "2026-11-28",
+"shipped": "2026-11-25",
+"placed": "2026-11-23",
+"returned": "2026-12-08",
+"refund": "50.40",
+"refunded": "2026-12-11"
+},
+{
+"id": "HR-31018",
+"customer": "C38",
+"status": "received",
+"method": "standard",
+"carrier": "GLS",
+"payment": "Visa",
+"items": [
+{
+"name": "Waxed jacket",
+"price": "149.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "149.00",
+"placed": "2026-12-14",
+"eta": "2026-12-21"
+},
+{
+"id": "HR-54808",
+"customer": "C39",
+"status": "received",
+"method": "standard",
+"carrier": "DPD",
+"payment": "Mastercard",
+"items": [
+{
+"name": "Merino socks",
+"price": "14.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Wool jumper",
+"price": "44.80",
+"sale": true,
+"embroidered": false
+}
+],
+"delivery_cost": "3.95",
+"total": "62.75",
+"placed": "2026-12-15",
+"eta": "2026-12-22"
+},
+{
+"id": "HR-55641",
+"customer": "C40",
+"status": "refunded",
+"method": "standard",
+"carrier": "An Post",
+"payment": "PayPal",
+"items": [
+{
+"name": "Leather boots",
+"price": "135.00",
+"sale": false,
+"embroidered": false
+},
+{
+"name": "Linen shirt",
+"price": "48.00",
+"sale": false,
+"embroidered": false
+}
+],
+"delivery_cost": "0.00",
+"total": "183.00",
+"delivered": "2026-12-06",
+"shipped": "2026-12-03",
+"placed": "2026-12-01",
+"returned": "2026-12-07",
+"refund": "183.00",
+"refunded": "2026-12-10"
+}
+]
+}

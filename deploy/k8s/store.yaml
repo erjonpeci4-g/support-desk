@@ -1,0 +1,40 @@
+# Valkey, the open Redis: inbox, policy facts and the remembered answers all copies share
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: store}
+spec:
+  serviceName: store
+  replicas: 1
+  selector: {matchLabels: {app: store}}
+  template:
+    metadata: {labels: {app: store}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: valkey
+          image: valkey/valkey:9.2.2-alpine
+          args: [valkey-server, --appendonly, "yes", --maxmemory, 200mb, --maxmemory-policy, noeviction]
+          ports: [{containerPort: 6379}]
+          readinessProbe: {exec: {command: [valkey-cli, ping]}, periodSeconds: 3}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
+          volumeMounts: [{name: data, mountPath: /data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: store}
+spec:
+  selector: {app: store}
+  ports: [{port: 6379}]
+---
+# Only the desk may talk to the store
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: store}
+spec:
+  podSelector: {matchLabels: {app: store}}
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: desk}}}]
+      ports: [{port: 6379}]

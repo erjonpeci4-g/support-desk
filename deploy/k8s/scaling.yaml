@@ -1,0 +1,22 @@
+# More copies when the gateway itself is the bottleneck: messages in work, minus those that only wait for a model.
+# Counting the ones at a model would add copies that can't help, because there is one graphics card however many copies run.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: desk}
+spec:
+  scaleTargetRef: {apiVersion: argoproj.io/v1alpha1, kind: Rollout, name: desk}
+  minReplicaCount: 2
+  maxReplicaCount: 8
+  pollingInterval: 5
+  cooldownPeriod: 60
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp: {stabilizationWindowSeconds: 0, policies: [{type: Pods, value: 3, periodSeconds: 10}]}
+        scaleDown: {stabilizationWindowSeconds: 60}
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.support-desk:9090
+        query: sum(avg_over_time(desk_in_flight[15s])) - sum(avg_over_time(desk_at_model[15s]))
+        threshold: "3"

@@ -1,0 +1,28 @@
+groups:
+  - name: desk
+    rules:
+      - alert: AnswersGettingWorse
+        expr: sum(rate(desk_check_questions_total{result="right"}[3m])) / sum(rate(desk_check_questions_total[3m])) < 0.85
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "Only {{ $value | humanizePercentage }} of the check questions are answered right"}
+      - alert: ModelDown
+        expr: up{job="models"} == 0
+        for: 30s
+        labels: {severity: page}
+        annotations: {summary: "The {{ $labels.model }} model doesn't answer. Its questions go one step up, in the end to a person"}
+      - alert: AnswersSlow
+        expr: histogram_quantile(0.95, sum by (le) (rate(desk_answer_seconds_bucket[5m]))) > 8
+        for: 2m
+        labels: {severity: ticket}
+        annotations: {summary: "1 in 20 customers waits longer than {{ $value | humanizeDuration }}"}
+      - alert: TooManyForPeople
+        expr: sum(rate(desk_answers_total{route="person"}[10m])) / sum(rate(desk_answers_total[10m])) > 0.4
+        for: 5m
+        labels: {severity: ticket}
+        annotations: {summary: "{{ $value | humanizePercentage }} of the messages are handed to a person"}
+      - alert: UnderAttack
+        expr: sum(rate(desk_guard_total{where="message"}[5m])) / sum(rate(desk_answers_total[5m])) > 0.2
+        for: 2m
+        labels: {severity: ticket}
+        annotations: {summary: "{{ $value | humanizePercentage }} of the messages look like tricks"}
