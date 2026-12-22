@@ -3,6 +3,8 @@ import os
 from pathlib import Path
 
 import numpy as np
+
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"  # before the import, otherwise onnxruntime reports its use to Microsoft
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
