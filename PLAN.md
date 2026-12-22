@@ -44,3 +44,17 @@
 - 26 keys accepted too much (the biggest gift card would have accepted "3", which is its years). They were tightened on 22 December 2026, before any model had answered the test questions.
 - Who wrote the 523 test questions: 228 by us, 106 by our rules with random numbers, 81 by real people (ABCD), 108 from Bitext, which are generated.
 
+## Where this stands (22 December 2026, 14:45)
+
+Done: gateway, app, questions, tests, container, cluster files, and the first small-model run (old prompt, 65% right on the 330 dev questions; its speed is not usable, something else was on the card).
+
+Next, in this order:
+1. `python -m evals.prompts` (through `gpu.py`; output in `evals/runs/prompts.json`): choose the best way of asking per model, put it in `desk/prompt.py`.
+2. Record again with that prompt: `evals.record train --small`, then `evals.record dev`. Delete `evals/recorded` and `evals/runs/small-*` first, they hold the old prompt.
+3. `evals.train small`, `evals.measure tune`, `evals.attacks dev`, `evals.make_checks`, `evals.gate --set`, and read a sample of grades by eye into `evals/results/by_eye.json`.
+4. Freeze, then once: `evals.record test`, `evals.measure test`, `evals.attacks test`, `evals.live`.
+5. With `python -m deploy.models` in the queue: `deploy.rehearse good`, `bad`, `scale`, `policy`, and `load.load` with the real mix.
+6. `evals.publish`, SKILLS.md, results in README, screenshots, zip tested from an empty folder, handoff folder, green CI.
+
+The quality gate in GitHub Actions fails until step 3, because no answers are recorded for the current prompt.
+

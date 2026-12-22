@@ -23,6 +23,7 @@ YAML = {"rollouts.yaml": f"{GH}/argoproj/argo-rollouts/releases/download/v1.11.0
 IMAGES = ["prom/prometheus:v3.17.0", "valkey/valkey:9.2.2-alpine", "jaegertracing/jaeger:2.23.0", "grafana/grafana:13.4-slim", "quay.io/argoproj/argo-rollouts:v1.11.0",
           "ghcr.io/kedacore/keda:2.21.2", "ghcr.io/kedacore/keda-metrics-apiserver:2.21.2", "ghcr.io/kedacore/keda-admission-webhooks:2.21.2"]
 CTX = ["--context", "kind-support-desk"]
+os.environ["KUBECONFIG"] = str(TOOLS / "kubeconfig")  # its own file, so your own clusters stay as they are
 
 
 def sh(*cmd, **k):
@@ -86,7 +87,7 @@ def release(version, settings="{}"):
     patch = [dict(op="replace", path="/spec/template/spec/containers/0/image", value=f"support-desk:{version}"),
              dict(op="replace", path="/spec/template/spec/containers/0/env/5/value", value=settings)]
     kubectl("-n", "support-desk", "patch", "rollout", "desk", "--type=json", "-p", json.dumps(patch))
-    print("Watch it: kubectl --context kind-support-desk -n support-desk get rollout desk -w")
+    print("Watch it: kubectl --kubeconfig tools/kubeconfig -n support-desk get rollout desk -w")
 
 
 if __name__ == "__main__":

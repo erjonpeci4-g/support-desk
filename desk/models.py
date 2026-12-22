@@ -64,7 +64,7 @@ def start(which=("small", "big"), slots=SLOTS, host="127.0.0.1", cpu=False):
             pass
         log = open(ROOT / "models" / f"{m}.log", "w")
         running.append(subprocess.Popen([str(exe), "-m", str(ROOT / "models" / FILES[m]), "--host", host, "--port", str(PORTS[m]), "-ngl", "0" if cpu else "99",
-                                         "-c", str(2560 * slots), "-np", str(slots), "--metrics", "--jinja", "--reasoning-budget", "0", "--no-webui"], stdout=log, stderr=log, cwd=exe.parent))
+                                         "-c", str(3072 * slots), "-np", str(slots), "--metrics", "--jinja", "--reasoning-budget", "0", "--no-webui"], stdout=log, stderr=log, cwd=exe.parent))
     for m in which:
         for _ in range(240):
             try:

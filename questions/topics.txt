@@ -93,7 +93,7 @@ test: how many days before the pickup point sends it back? / im on holiday, how 
 train: my parcel seems lost / tracking hasnt moved for days / what if the package gets lost / tracking is stuck
 dev: package vanished, what do you do / the tracking never updates
 test: when do you count a parcel as lost? / tracking has been the same for over a week / what happens with lost packages
-@ cancel_how | order_changes | my orders && pack|ship
+@ cancel_how | order_changes | pack|ship
 train: how can I cancel an order / can I still cancel / I changed my mind about an order / cancel order how / until when can I cancel
 dev: is it possible to cancel after ordering / stop an order?
 test: I ordered by mistake, how do I stop it / whats the way to cancel something I ordered / can orders be cancelled
@@ -169,7 +169,7 @@ test: my email changed, where do I update it / correct the spelling of my name i
 train: add a second delivery address / save my work address / set up a shipping address / how many addresses can I have
 dev: store another address in my account / new delivery address for my account
 test: can i keep two addresses saved, home and office / put an extra address on my profile / where do I add a delivery address for next time
-@ account_switch | account | sign out
+@ account_switch | account | sign(?:ing)? out|log(?:ging)? out
 train: switch account / use my other account / change to a different account / I have two accounts how to switch
 dev: log in with my other account / swap to second account
 test: how do I get from one account to the other / I'm in my wife's account, how do i use mine / go to another profile

@@ -7,8 +7,6 @@ spec:
   scaleTargetRef: {apiVersion: argoproj.io/v1alpha1, kind: Rollout, name: desk}
   minReplicaCount: 2
   maxReplicaCount: 8
-  pollingInterval: 5
-  cooldownPeriod: 60
   advanced:
     horizontalPodAutoscalerConfig:
       behavior:
