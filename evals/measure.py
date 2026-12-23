@@ -42,15 +42,24 @@ class Memo:
 EMBED_SECONDS = 0.008  # what one question's vector takes; measured in evals/results/live.json
 
 
+def hit(q, first, r):
+    """A remembered answer can be wrong for two reasons, and only the first is the cache's fault:
+    'mixed up' = it was right for the question it was written for, and is wrong for this one. 'passed along' = it was wrong from the start."""
+    if not r["cached"] or grade(q, r["answer"], False) != "wrong":
+        return "right" if r["cached"] else None
+    return "mixed up" if grade(first[r["cached"]["question"]], r["answer"], False) == "right" else "passed along"
+
+
 async def run(qs, rec, embed, use, **changes):
     g = Gateway(models=rec, embed=embed, use=use, **changes)
-    out = []
+    out, first = [], {}
     for q in qs:
         r = await g.answer(q["text"], q["customer"])
         gpu = sum(c["seconds"] for c in r["cost"])
+        first.setdefault(q["text"], q)
         out.append(dict(id=q["id"], source=q["source"], kind=q["kind"], topic=q["topic"], text=q["text"], route=r["route"], answer=r["answer"], used=r["source"], why=r["why"], cached=r["cached"], easy=r.get("easy"),
                         grade=grade(q, r["answer"], r["route"] == "person"), gpu=gpu, seconds=r["seconds"] + gpu + EMBED_SECONDS,
-                        tokens=sum(c["read"] + c["wrote"] for c in r["cost"]), by={c["model"]: c["seconds"] for c in r["cost"]}))
+                        hit=hit(q, first, r), tokens=sum(c["read"] + c["wrote"] for c in r["cost"]), by={c["model"]: c["seconds"] for c in r["cost"]}))
     return out
 
 
@@ -100,21 +109,27 @@ def stream(qs, repeat, seed, n=120):
     return out
 
 
+LOOSE = .8  # the level with the fewest mix-ups on dev that still finds something. Not used in the desk, only measured.
+
+
 async def streams(qs, rec, embed, rates=(0, .2, .4, .6), seeds=20, **changes):
     res = {}
     for rate in rates:
         row = {}
-        for name, use in (("big model for everything", ("guard",)), ("cache only", ("guard", "cache")), ("without cache", ("guard", "person", "ready", "small")), ("everything", ALL)):
-            rows = [x for s in range(seeds) for x in await run(stream(qs, rate, s), rec, embed, use, **changes)]
+        for name, use, more in (("big model for everything", ("guard",), {}), ("cache only", ("guard", "cache"), {}), ("cache, also for other words", ("guard", "cache"), dict(same=LOOSE)),
+                                ("without cache", ("guard", "person", "ready", "small"), {}), ("everything", ALL, {})):
+            rows = [x for s in range(seeds) for x in await run(stream(qs, rate, s), rec, embed, use, **changes, **more)]
             hits = [x for x in rows if x["route"] == "cache"]
-            row[name] = {**summary(rows), "hits": len(hits) / len(rows), "wrong_hits": sum(x["grade"] == "wrong" for x in hits) / max(1, len(hits)), "n_hits": len(hits),
-                         "similar_wrong": sum(x["grade"] == "wrong" for x in hits if x["cached"]["how"] == "similar") / max(1, sum(x["cached"]["how"] == "similar" for x in hits))}
+            sim = [x for x in hits if x["cached"]["how"] == "similar"]
+            part = lambda xs, kind: sum(x["hit"] == kind for x in xs) / max(1, len(xs))
+            row[name] = {**summary(rows), "hits": len(hits) / len(rows), "n_hits": len(hits), "n_similar": len(sim), "mixed_up": part(hits, "mixed up"), "passed_along": part(hits, "passed along"),
+                         "similar_mixed_up": part(sim, "mixed up"), "similar_passed_along": part(sim, "passed along")}
         res[rate] = row
         print(f"-- {rate:.0%} repeats")
         for k, v in row.items():
             show(k, v)
             if v["hits"]:
-                print(f"{'':28} cache hits {v['hits']:.1%}, wrong {v['wrong_hits']:.1%} (in other words: {v['similar_wrong']:.1%})")
+                print(f"{'':28} cache hits {v['hits']:.1%}, mixed up {v['mixed_up']:.1%}, wrong from the start {v['passed_along']:.1%} | in other words: {v['n_similar']}, mixed up {v['similar_mixed_up']:.1%}")
     return res
 
 
@@ -123,23 +138,29 @@ async def tune():
     base = summary(await run(qs, rec, embed, ("guard",)))
     show("big model for everything", base)
     tried = []
-    for person, ready, small in itertools.product((.4, .5, .6, .7), (.5, .6, .7, .8, .9), (.5, .6, .7, .75, .8, .85, .9, .95, 1.01)):
+    for person, ready, small in itertools.product((.3, .4, .5, .6), (.3, .4, .5, .6, .7, .8), (.5, .6, .7, .75, .8, .85, .9, .95, 1.01)):
         s = summary(await run(qs, rec, embed, ("guard", "person", "ready", "small"), person=person, ready=ready, small=small))
         tried.append((dict(person=person, ready=ready, small=small), s))
     ok = [t for t in tried if t[1]["wrong"] <= base["wrong"] and t[1]["right"] >= base["right"]] or sorted(tried, key=lambda t: t[1]["wrong"])[:5]
+    for t in sorted(tried, key=lambda t: (-t[1]["right"], t[1]["gpu_seconds_per_1000"]))[:5]:
+        show(str(list(t[0].values())), t[1])
     best = min(ok, key=lambda t: t[1]["gpu_seconds_per_1000"])
     print(len(ok), "of", len(tried), "settings are at least as good as the big model alone. Cheapest:", best[0])
     show("chosen", best[1])
+    # 1.01 switches it off: that is the answer when no level is safe. The cache then only knows the same words again.
     # the cache: as many hits as possible with at most 2% wrong ones, on streams where 40% are repeats
     pick = None
     for same in (.5, .6, .7, .8, .85, .9, .93, .96, .98):
         rows = [x for s in range(12) for x in await run(stream(qs, .4, s), rec, embed, ("guard", "cache"), **{**best[0], "same": same})]
         sim = [x for x in rows if x["cached"] and x["cached"]["how"] == "similar"]
-        bad = sum(x["grade"] == "wrong" for x in sim) / max(1, len(sim))
-        print(f"same {same}: {len(sim) / len(rows):.1%} similar hits, {bad:.1%} wrong")
+        bad = sum(x["hit"] == "mixed up" for x in sim) / max(1, len(sim))
+        old = sum(x["hit"] == "passed along" for x in sim) / max(1, len(sim))
+        print(f"same {same}: {len(sim) / len(rows):.1%} similar hits ({len(sim)}), {bad:.1%} mixed up, {old:.1%} wrong from the start")
+        if bad > .02:
+            print("     ", list({(x["cached"]["question"], x["text"]) for x in sim if x["hit"] == "mixed up"})[:8])
         if pick is None and bad <= .02:
             pick = same
-    out = {**settings(), **best[0], "same": pick or .98}
+    out = {**settings(), **best[0], "same": 1.01 if pick in (None, .98) else pick}
     (HERE.parent / "desk/settings.json").write_text(json.dumps(out), encoding="utf-8")
     print(out)
 

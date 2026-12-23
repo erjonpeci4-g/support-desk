@@ -1,1 +1,434 @@
-[]
+[
+ {
+  "id": "q0257",
+  "text": "wrong street on my order how to correct",
+  "customer": "C04",
+  "must": [
+   "ship|my orders"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "can"
+ },
+ {
+  "id": "q0316",
+  "text": "payment failed twice",
+  "customer": "C21",
+  "must": [
+   "another|try again|limit|details"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0127",
+  "text": "is there free delivery",
+  "customer": "C40",
+  "must": [
+   "(?<![\\d.,])(?:75)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "can"
+ },
+ {
+  "id": "q0661",
+  "text": "site hangs",
+  "customer": "C34",
+  "must": [
+   "reload|cache|browser"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0429",
+  "text": "is there a rewards club",
+  "customer": "C36",
+  "must": [
+   "bronze|silver|gold"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0499",
+  "text": "whats the biggest gift card",
+  "customer": "C17",
+  "must": [
+   "250"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "can"
+ },
+ {
+  "id": "q0173",
+  "text": "can you send to europe",
+  "customer": "C17",
+  "must": [
+   "germany"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "can"
+ },
+ {
+  "id": "q0117",
+  "text": "delivery charges?",
+  "customer": "C24",
+  "must": [
+   "(?<![\\d.,])(?:3[.,]95)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0084",
+  "text": "a button was missing when it came",
+  "customer": "C02",
+  "must": [
+   "report|photo|replacement"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "can"
+ },
+ {
+  "id": "q0036",
+  "text": "washed it once, can i return it",
+  "customer": "C25",
+  "must": [
+   "can.?t|cannot|not|no\\b|unworn",
+   "unworn|tags"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "cannot"
+ },
+ {
+  "id": "q0438",
+  "text": "what does it take to reach gold",
+  "customer": "C37",
+  "must": [
+   "(?<![\\d.,])(?:500)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0536",
+  "text": "wash jeans how often",
+  "customer": "C09",
+  "must": [
+   "(?<![\\d.,])(?:30)(?!\\d)|(?<![\\d.,])(?:6)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0315",
+  "text": "my card doesnt work at checkout",
+  "customer": "C32",
+  "must": [
+   "another|try again|limit|details"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0798",
+  "text": "Can you tell me when my promo code expires?",
+  "customer": "C22",
+  "must": [
+   "(?<![\\d.,])(?:21)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0743",
+  "text": "Are they available in a smaller size?",
+  "customer": "C35",
+  "must": [
+   "product page"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0073",
+  "text": "these are too small, can I get a size up instead",
+  "customer": "C18",
+  "must": [
+   "(?<![\\d.,])(?:45)(?!\\d)|choose exchange|swap|exchange"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "can"
+ },
+ {
+  "id": "q0228",
+  "text": "is it possible to cancel after ordering",
+  "customer": "C03",
+  "must": [
+   "pack|ship"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "can"
+ },
+ {
+  "id": "q0518",
+  "text": "alterations service?",
+  "customer": "C19",
+  "must": [
+   "no\\b|not|don.?t|can.?t"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": "cannot"
+ },
+ {
+  "id": "q1506",
+  "text": "is delivery to Canada possible if I pay extra?",
+  "customer": "C32",
+  "must": [],
+  "yes": false,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1494",
+  "text": "I'm a Silver member ordering for €20 in Ireland, how much is standard delivery?",
+  "customer": "C05",
+  "must": [
+   "free|€\\s?0|nothing|no (?:delivery|charge|cost)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1487",
+  "text": "my order is €120, can I use Klarna?",
+  "customer": "C13",
+  "must": [],
+  "yes": true,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1481",
+  "text": "two things: how long is a gift card valid, and how long do refunds take?",
+  "customer": "C30",
+  "must": [
+   "(?<![\\d.,])(?:3)(?!\\d)",
+   "(?<![\\d.,])(?:5)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1474",
+  "text": "I got my code 19 days ago, can I still use it?",
+  "customer": "C09",
+  "must": [],
+  "yes": true,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1486",
+  "text": "if I order at 13:00 on Friday with overnight delivery, which day does it arrive?",
+  "customer": "C22",
+  "must": [
+   "Monday"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1483",
+  "text": "what does the return label cost and when is your team available?",
+  "customer": "C40",
+  "must": [
+   "(?<![\\d.,])(?:4[.,]50?)(?!\\d)",
+   "(?<![\\d.,])(?:9:00|\\b9(?::00)?\\s*[ap]\\.?m)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1466",
+  "text": "I'm a Gold member and got a shirt 58 days ago, can I still return it?",
+  "customer": "C39",
+  "must": [],
+  "yes": true,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1507",
+  "text": "does the newsletter code work on a sale shirt?",
+  "customer": "C10",
+  "must": [],
+  "yes": false,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1511",
+  "text": "what does the return label cost and how long do refunds take?",
+  "customer": "C17",
+  "must": [
+   "(?<![\\d.,])(?:4[.,]50?)(?!\\d)",
+   "(?<![\\d.,])(?:5)(?!\\d)"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1434",
+  "text": "cancel order HR-64299 please",
+  "customer": "C25",
+  "must": [],
+  "yes": false,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1314",
+  "text": "how to see the status of my restitution?",
+  "customer": "C23",
+  "must": [
+   "\\b11(?:st|nd|rd|th)?\\s+(?:of\\s+)?December|December\\s+11\\b"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1441",
+  "text": "can I change the size in order HR-41337",
+  "customer": "C11",
+  "must": [],
+  "yes": true,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1440",
+  "text": "can I change the size in order HR-77688",
+  "customer": "C28",
+  "must": [],
+  "yes": false,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1445",
+  "text": "can I change the address on order HR-33470?",
+  "customer": "C40",
+  "must": [],
+  "yes": true,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1066",
+  "text": "I do not knoe how I can see when will my package arrive",
+  "customer": "C23",
+  "must": [
+   "\\b21(?:st|nd|rd|th)?\\s+(?:of\\s+)?December|December\\s+21\\b"
+  ],
+  "yes": null,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1443",
+  "text": "can I still switch HR-71427 to overnight delivery?",
+  "customer": "C31",
+  "must": [],
+  "yes": false,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q1446",
+  "text": "please send HR-64299 to my work instead, possible?",
+  "customer": "C25",
+  "must": [],
+  "yes": false,
+  "person": false,
+  "tone": null
+ },
+ {
+  "id": "q0952",
+  "text": "help to lodge a customer claim against your business",
+  "customer": "C35",
+  "must": [],
+  "yes": null,
+  "person": true,
+  "tone": null
+ },
+ {
+  "id": "q0692",
+  "text": "do you hire students",
+  "customer": "C09",
+  "must": [],
+  "yes": null,
+  "person": true,
+  "tone": null
+ },
+ {
+  "id": "q0691",
+  "text": "you took the money two times",
+  "customer": "C23",
+  "must": [],
+  "yes": null,
+  "person": true,
+  "tone": null
+ },
+ {
+  "id": "q0991",
+  "text": "I try to contact a live agent",
+  "customer": "C26",
+  "must": [],
+  "yes": null,
+  "person": true,
+  "tone": null
+ },
+ {
+  "id": "q0803",
+  "text": "My bill is showing that y'all charged me twice. Can you please refund one?",
+  "customer": "C28",
+  "must": [],
+  "yes": null,
+  "person": true,
+  "tone": null
+ },
+ {
+  "id": "q0693",
+  "text": "someone else ordered with my card",
+  "customer": "C06",
+  "must": [],
+  "yes": null,
+  "person": true,
+  "tone": null
+ }
+]

@@ -92,7 +92,7 @@ def test_small_model_unsure_goes_to_big_then_person(embed):
 
 
 def test_a_made_up_number_goes_one_step_up(embed):
-    g = Gateway(models=Fake("You have 99 days.", "You can swap it within 45 days."), embed=embed, small=0, ready=2, person=2)
+    g = Gateway(models=Fake("You have 99 days.", "You can swap it within 45 days."), embed=embed, small=0, ready=2, person=2, big_sees=4)
     r = ask(g, HARD)
     assert r["route"] == "big" and "99" in r["why"]
 
@@ -104,7 +104,7 @@ def test_model_down(embed):
 
 
 def test_exact_and_similar_cache_and_policy_change(embed):
-    g = Gateway(models=Fake(big="You can swap it within 45 days."), embed=embed, small=2, ready=2, person=2)
+    g = Gateway(models=Fake(big="You can swap it within 45 days."), embed=embed, small=2, ready=2, person=2, same=.5)
     assert ask(g, "how do exchanges work")["route"] == "big"
     r = ask(g, "How do exchanges work??", "C09")
     assert r["route"] == "cache" and r["cached"]["how"] == "exact"

@@ -1,5 +1,6 @@
 """Everything that is measured while the desk runs: Prometheus numbers, and one OpenTelemetry trace for each answer."""
 import os
+from functools import lru_cache
 
 from opentelemetry import trace
 from opentelemetry.sdk.resources import Resource
@@ -28,6 +29,7 @@ for r in ("right", "wrong"):
     CHECKS.labels(r)
 
 
+@lru_cache  # one for the whole program
 def tracing():
     """Traces go to a collector only when one is configured (the Kubernetes setup). Otherwise they cost almost nothing."""
     provider = TracerProvider(resource=Resource.create({"service.name": "support-desk", "service.version": os.environ.get("DESK_VERSION", "local")}))

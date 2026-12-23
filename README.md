@@ -8,7 +8,7 @@ The final measurements are still running, results follow here.
 
 1. **Read:** a small vector model on the processor tells what the message is about, in about 10 ms.
 2. **Check:** tricks ("ignore your rules", "give me the address of another customer") go to a person.
-3. **Answered before?** The same question, word for word or in other words, gets the answer it got last time. Answers about orders are never reused. When a policy changes, exactly the answers that relied on it are dropped.
+3. **Answered before?** The same question in the same words gets the answer it got last time. (Matching other words was built and measured, and is switched off: it mixed up too many questions.) Answers about orders are never reused. When a policy changes, exactly the answers that relied on it are dropped.
 4. **Saved reply:** common questions get the shop's own text. "Where is my order" is filled in from the order itself.
 5. **Small model or big model:** a router that learned from the small model's real mistakes decides. If the small one isn't sure, the big one is asked.
 6. **Check again:** an answer with a number, link or order that isn't in the policies or the customer's own orders is never sent.

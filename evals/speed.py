@@ -11,8 +11,10 @@ from desk.prompt import messages, schema
 
 def ask(m, i):
     text = "Policies:\n[repairs] Repairs: " + f"Rule {i}: a repair takes {i} days and costs €{i * 3}. " * 12
-    d = httpx.post(f"http://127.0.0.1:{models.PORTS[m]}/v1/chat/completions", timeout=300, json=dict(messages=messages(f"What does repair {i} cost?", text), temperature=0, max_tokens=60, cache_prompt=True, ignore_eos=True,
+    d = httpx.post(f"http://127.0.0.1:{models.PORTS[m]}/v1/chat/completions", timeout=300, json=dict(messages=messages(f"What does repair {i} cost?", text), temperature=0, max_tokens=60, cache_prompt=True,
                    chat_template_kwargs={"enable_thinking": False}, response_format=dict(type="json_schema", json_schema=dict(name="a", strict=True, schema=schema(["repairs"]))))).json()
+    if "timings" not in d:
+        raise RuntimeError(d)
     return d["timings"]
 
 

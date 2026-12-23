@@ -44,20 +44,6 @@
 - 26 keys accepted too much (the biggest gift card would have accepted "3", which is its years). They were tightened on 22 December 2026, before any model had answered the test questions.
 - Who wrote the 523 test questions: 228 by us, 106 by our rules with random numbers, 81 by real people (ABCD), 108 from Bitext, which are generated.
 
-## Where this stands (22 December 2026, 14:45)
-
-Done: gateway, app, questions, tests, container, cluster files, and the first small-model run (old prompt, 65% right on the 330 dev questions; its speed is not usable, something else was on the card).
-
-Next, in this order:
-1. `python -m evals.prompts` (through `gpu.py`; output in `evals/runs/prompts.json`): choose the best way of asking per model, put it in `desk/prompt.py`.
-2. Record again with that prompt: `evals.record train --small`, then `evals.record dev`. Delete `evals/recorded` and `evals/runs/small-*` first, they hold the old prompt.
-3. `evals.train small`, `evals.measure tune`, `evals.attacks dev`, `evals.make_checks`, `evals.gate --set`, and read a sample of grades by eye into `evals/results/by_eye.json`.
-4. Freeze, then once: `evals.record test`, `evals.measure test`, `evals.attacks test`, `evals.live`.
-5. With `python -m deploy.models` in the queue: `deploy.rehearse good`, `bad`, `scale`, `policy`, and `load.load` with the real mix.
-6. `evals.publish`, SKILLS.md, results in README, screenshots, zip tested from an empty folder, handoff folder, green CI.
-
-The quality gate in GitHub Actions fails until step 3, because no answers are recorded for the current prompt.
-
 ## Choosing the prompt (23 December 2026, 120 training questions, so about ±7 points)
 
 | Way of asking | Small right | Small wrong | Big right | Big wrong |
@@ -71,3 +57,18 @@ The quality gate in GitHub Actions fails until step 3, because no answers are re
 Chosen for both: worked examples. The number of policies is decided again on the dev questions, for each model: the router was trained on the training questions, so it always puts the right policy first there. On the dev questions the right policy is among the first 2 in 220 of 227, among the first 4 in all 227. Writing the rule first made the small model worse, and the big one's difference is smaller than the range.
 A new server's first minute is about ten times slower and had two time-outs, so the servers now warm up first.
 In the cluster, Kubernetes set `DESK_PORT` by itself and the desk crashed on it: `enableServiceLinks: false`. Grafana's slim image fetched its plugins at every start: now they are in an image of our own.
+
+## Tuning on the dev questions (23 December 2026)
+
+- Policies shown: 4 for the small model (65.8% right against 64.2% with 2), 2 for the big one (82.7% with both, and 2 is cheaper). Both differences are small.
+- The scoring was corrected before any test question was asked: a rule followed by "so it is too late now" counted as a yes (5 answers of the big model), and three kinds of false detail next to a right fact were let through (9 answers). Reading 120 answers by eye afterwards: the scorer agrees on 113. It called 4 false answers right, 3 of them by the small model, so it is slightly kind to that one.
+- Rule for the cut-offs, fixed beforehand: the cheapest setting with at least as many right and at most as many wrong answers as the big model alone.
+- **The small model alone gets 65% right, the big one 84%.** Its trained head finds the questions it can do only moderately well (AUC 0.70). It takes the 31% of questions it is most sure of, at 85% right. Most of the saving comes from saved replies, not from the small model.
+- **Remembering answers for questions in other words was switched off.** At every level 13% to 29% of those hits gave the answer to a different question ("get invoice" and "business invoice possible"); my limit was 2%. The cache only knows the same words again. The test still measures the looser cache, at 0.8, to report its mistakes.
+
+## Next
+
+1. Speed check and `evals.attacks dev`, then `evals.gate --set`. CI turns green from there.
+2. Freeze, then once: `evals.record test`, `evals.measure test`, `evals.attacks test`, `evals.live`.
+3. With `python -m deploy.models` in the queue: `deploy.rehearse good`, `bad`, `scale`, `policy`, and `load.load` with the real mix.
+4. `evals.publish`, SKILLS.md, results in README, screenshots, zip tested from an empty folder, handoff folder.

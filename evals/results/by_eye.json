@@ -1,0 +1,20 @@
+{
+ "what": "60 random dev answers of each model, read by the author of the project's code (Claude), not by an independent person",
+ "read": 120,
+ "grader_agrees": 113,
+ "called_right_but_false": 4,
+ "called_wrong_but_fine": 3,
+ "by_model": {
+  "small": {
+   "read": 60,
+   "called_right_but_false": 3,
+   "called_wrong_but_fine": 1
+  },
+  "big": {
+   "read": 60,
+   "called_right_but_false": 1,
+   "called_wrong_but_fine": 2
+  }
+ },
+ "note": "Counted after the grader was corrected on dev answers. It is slightly kinder to the small model, which more often adds a false detail next to the right fact."
+}
