@@ -79,7 +79,21 @@ def start(which=("small", "big"), slots=SLOTS, host="127.0.0.1", cpu=False):
         else:
             stop(running)
             raise RuntimeError(f"The {m} model didn't start. See models/{m}.log")
+    warm(which, slots)
     return running
+
+
+def warm(which, slots, rounds=2):
+    """A new server's first answers take ten times as long. Get them out of the way, and leave the shared part of the prompt read in every slot."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from desk.prompt import messages, schema
+    body = dict(messages=messages("Do you repair bikes?", "Policies:\n[repairs] Repairs: We repair bikes."), temperature=0, max_tokens=60, cache_prompt=True,
+                chat_template_kwargs={"enable_thinking": False}, response_format=dict(type="json_schema", json_schema=dict(name="answer", strict=True, schema=schema(["repairs"]))))
+    with ThreadPoolExecutor(slots) as pool:
+        for m in which:
+            for _ in range(rounds):
+                list(pool.map(lambda _: httpx.post(f"http://127.0.0.1:{PORTS[m]}/v1/chat/completions", json=body, timeout=300), range(slots)))
 
 
 def stop(running):

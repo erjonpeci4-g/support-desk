@@ -58,4 +58,16 @@ Next, in this order:
 
 The quality gate in GitHub Actions fails until step 3, because no answers are recorded for the current prompt.
 
-**Open problem:** the desk pods crash on start in the cluster, the rest of it runs. Last line of the log: `ValueError: invalid literal for int() with base 10: 'tcp://10.96.42.155:80'`. The cluster is paused: `docker start support-desk-control-plane` brings it back, its settings file is `tools/kubeconfig`.
+## Choosing the prompt (23 December 2026, 120 training questions, so about ±7 points)
+
+| Way of asking | Small right | Small wrong | Big right | Big wrong |
+|---|---|---|---|---|
+| Rules only, 4 policies | 65.8% | 26.7% | 79.2% | 11.7% |
+| + worked examples | 74.2% | 20.8% | 84.2% | 13.3% |
+| + worked examples, 2 policies | **77.5%** | **15.8%** | **87.5%** | **8.3%** |
+| + examples, writes the rule first | 70.0% | 26.7% | 87.5% | 6.7% |
+| + examples, rule first, 2 policies | 65.0% | 30.8% | 88.3% | 7.5% |
+
+Chosen for both: worked examples and 2 policies. Writing the rule first made the small model worse, and the big one's difference is smaller than the range.
+A new server's first minute is about ten times slower and had two time-outs, so the servers now warm up first.
+In the cluster, Kubernetes set `DESK_PORT` by itself and the desk crashed on it: `enableServiceLinks: false`. Grafana's slim image fetched its plugins at every start: now they are in an image of our own.
