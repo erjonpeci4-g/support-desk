@@ -17,6 +17,7 @@ spec:
       annotations: {scrape: "8040"}
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false  # otherwise Kubernetes sets DESK_PORT, which the app reads as its own
       securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
       terminationGracePeriodSeconds: 40
       containers:
@@ -95,6 +96,7 @@ spec:
     metadata: {labels: {app: checker}}
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false  # otherwise Kubernetes sets DESK_PORT, which the app reads as its own
       securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: checker

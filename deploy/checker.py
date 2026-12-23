@@ -18,7 +18,7 @@ def ask(url, q):
 
 
 if __name__ == "__main__":
-    while True:
+    while CHECKS:
         for q in random.sample(CHECKS, len(CHECKS)):
             for url in sys.argv[1:]:
                 try:
