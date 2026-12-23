@@ -20,7 +20,7 @@ KIND = TOOLS / ("kind.exe" if WIN else "kind")
 GH = "https://github.com"
 KIND_URL = f"{GH}/kubernetes-sigs/kind/releases/download/v0.33.0/kind-" + ("windows-amd64" if WIN else "darwin-arm64" if sys.platform == "darwin" else "linux-amd64")
 YAML = {"rollouts.yaml": f"{GH}/argoproj/argo-rollouts/releases/download/v1.11.0/install.yaml", "keda.yaml": f"{GH}/kedacore/keda/releases/download/v2.21.2/keda-2.21.2.yaml"}
-IMAGES = ["prom/prometheus:v3.17.0", "valkey/valkey:9.2.2-alpine", "jaegertracing/jaeger:2.23.0", "grafana/grafana:13.4-slim", "quay.io/argoproj/argo-rollouts:v1.11.0",
+IMAGES = ["prom/prometheus:v3.17.0", "valkey/valkey:9.2.2-alpine", "jaegertracing/jaeger:2.23.0", "quay.io/argoproj/argo-rollouts:v1.11.0",
           "ghcr.io/kedacore/keda:2.21.2", "ghcr.io/kedacore/keda-metrics-apiserver:2.21.2", "ghcr.io/kedacore/keda-admission-webhooks:2.21.2"]
 CTX = ["--context", "kind-support-desk"]
 os.environ["KUBECONFIG"] = str(TOOLS / "kubeconfig")  # its own file, so your own clusters stay as they are
@@ -69,6 +69,8 @@ def up():
         if subprocess.run(["docker", "image", "inspect", i], capture_output=True).returncode:
             sh("docker", "pull", "-q", i)
         load(i)
+    sh("docker", "build", "-q", "-t", "support-desk-grafana:13.4", "deploy/grafana")
+    load("support-desk-grafana:13.4")
     image("v1")
     kubectl("create", "namespace", "argo-rollouts", check=False)
     kubectl("apply", "--server-side", "-n", "argo-rollouts", "-f", TOOLS / "rollouts.yaml", stdout=subprocess.DEVNULL)

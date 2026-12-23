@@ -51,12 +51,13 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: grafana
-          image: grafana/grafana:13.4-slim
+          image: support-desk-grafana:13.4
           env:  # only reachable from this computer, look but don't touch
             - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "true"}
             - {name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer}
             - {name: GF_AUTH_DISABLE_LOGIN_FORM, value: "true"}
             - {name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH, value: /dashboards/dashboard.json}
+            - {name: GF_PLUGINS_PREINSTALL_DISABLED, value: "true"}
             - {name: GF_ANALYTICS_REPORTING_ENABLED, value: "false"}
             - {name: GF_ANALYTICS_CHECK_FOR_UPDATES, value: "false"}
           ports: [{containerPort: 3000}]
