@@ -243,8 +243,8 @@ function cost() {
     <div class="pair">${receipt('EVERYTHING TO THE<br>BIG MODEL', b)}${receipt('THIS<br>DESK', e)}</div>
     <div class="cols"><div><h3>What each part does on its own</h3><table><tr><th>Setup</th><th>Right</th><th>Wrong</th><th colspan="2" style="width:46%">Graphics card, 1,000 answers</th></tr>
       ${R.parts.map(p => `<tr><td>${esc(p.name)}</td><td>${pct(p.right)}</td><td>${pct(p.wrong)}</td><td style="width:30%"><span class="bar" style="width:${100 * p.gpu / max}%"></span></td><td>${Math.round(p.gpu).toLocaleString('en')} s</td></tr>`).join('')}</table></div>
-    <div><h3>If customers repeat each other</h3><table><tr><th>Repeated policy questions</th><th>Remembered</th><th>Remembered and wrong</th><th>Graphics card, 1,000 answers</th></tr>
-      ${R.repeats.map(p => `<tr><td>${pct(p.rate)}</td><td>${pct(p.hits)}</td><td>${pct(p.wrong_hits)}</td><td>${Math.round(p.gpu).toLocaleString('en')} s</td></tr>`).join('')}</table></div></div>
+    <div><h3>If customers repeat each other</h3><table><tr><th>Repeated policy questions</th><th>Remembered</th><th>Answer meant for another question</th><th>Graphics card, 1,000 answers</th></tr>
+      ${R.repeats.map(p => `<tr><td>${pct(p.rate)}</td><td>${pct(p.hits)}</td><td>${pct(p.mixed_up)}</td><td>${Math.round(p.gpu).toLocaleString('en')} s</td></tr>`).join('')}</table></div></div>
     ${n ? `<h3 style="margin-top:44px">Your inbox so far</h3><table><tr><th>Answered by</th><th>Messages</th><th>Graphics card</th></tr>${Object.keys(BY).map(k => { const x = live.filter(m => m.route === k); return x.length ? `<tr><td>${BY[k]}</td><td>${x.length}</td><td>${sec(x.reduce((a, m) => a + m.gpu, 0)).replace(/^1 ms$/, '0')}</td></tr>` : '' }).join('')}</table>` : ''}`
 }
 

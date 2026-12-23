@@ -71,6 +71,7 @@ async def main():
         t = time.perf_counter()
         e([q["text"]])
         took.append(time.perf_counter() - t)
+    running = start()
     meter = Meter()
     await asyncio.sleep(8)  # both models loaded, nobody asking
     now = time.perf_counter()
@@ -78,7 +79,10 @@ async def main():
     res = dict(embed_seconds=float(np.median(took)), idle_watts=idle)
     print(res, flush=True)
     res["big"] = await one("big model for everything", ("guard",), qs, meter)
+    stop(running)  # fresh servers, so the second setup gains nothing from what the first one read
+    running = start()
     res["everything"] = await one("the desk", ALL, qs, meter)
+    stop(running)
     for k in ("big", "everything"):  # what the answers add on top of the idle card
         r = res[k]
         r["wh_per_1000"] = 1000 / r["n"] * (r["joules"] - idle * r["took"]) / 3600
@@ -89,8 +93,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    running = start()
-    try:
-        asyncio.run(main())
-    finally:
-        stop(running)
+    asyncio.run(main())

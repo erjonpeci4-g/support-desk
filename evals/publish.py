@@ -28,7 +28,7 @@ def main():
         if live:
             out[k]["wh"] = live[k]["wh_per_1000"]
     out["parts"] = [dict(name=n, right=t[k]["right"], wrong=t[k]["wrong"], gpu=t[k]["gpu_seconds_per_1000"]) for k, n in NAMES.items()]
-    out["repeats"] = [dict(rate=float(rate), hits=x["everything"]["hits"], wrong_hits=x["everything"]["wrong_hits"], gpu=x["everything"]["gpu_seconds_per_1000"]) for rate, x in t["streams"].items()]
+    out["repeats"] = [dict(rate=float(rate), hits=x["everything"]["hits"], mixed_up=x["everything"]["mixed_up"], passed_along=x["everything"]["passed_along"], loose_hits=x["cache, also for other words"]["n_similar"] / x["cache, also for other words"]["n"], loose_mixed_up=x["cache, also for other words"]["similar_mixed_up"], gpu=x["everything"]["gpu_seconds_per_1000"]) for rate, x in t["streams"].items()]
     (ROOT / "app/results.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 
     rows = json.loads((ROOT / "evals/runs/test-rows.json").read_text(encoding="utf-8"))
