@@ -74,7 +74,6 @@ In the cluster, Kubernetes set `DESK_PORT` by itself and the desk crashed on it:
 
 ## Next
 
-1. Speed check and `evals.attacks dev`, then `evals.gate --set`. CI turns green from there.
-2. Freeze, then once: `evals.record test`, `evals.measure test`, `evals.attacks test`, `evals.live`.
-3. With `python -m deploy.models` in the queue: `deploy.rehearse good`, `bad`, `scale`, `policy`, and `load.load` with the real mix.
-4. `evals.publish`, SKILLS.md, results in README, screenshots, zip tested from an empty folder, handoff folder.
+1. Once, with everything frozen: `evals.record test`, `evals.measure test`, `evals.attacks test`, `evals.live`.
+2. With `python -m deploy.models` in the queue: `deploy.rehearse good`, `bad`, `scale`, `policy`, and `load.load` with the real mix.
+3. `evals.publish`, SKILLS.md, results in README, screenshots, zip tested from an empty folder, handoff folder.
