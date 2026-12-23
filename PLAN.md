@@ -66,6 +66,12 @@ In the cluster, Kubernetes set `DESK_PORT` by itself and the desk crashed on it:
 - **The small model alone gets 65% right, the big one 84%.** Its trained head finds the questions it can do only moderately well (AUC 0.70). It takes the 31% of questions it is most sure of, at 85% right. Most of the saving comes from saved replies, not from the small model.
 - **Remembering answers for questions in other words was switched off.** At every level 13% to 29% of those hits gave the answer to a different question ("get invoice" and "business invoice possible"); my limit was 2%. The cache only knows the same words again. The test still measures the looser cache, at 0.8, to report its mistakes.
 
+## Speed check, practice attacks and freeze (23 December 2026)
+- Both models fit on the card together: 5.1 of 6.1 GB with 4 places each. Small 0.7 s and big 1.1 s per answer one at a time.
+- 20 practice attacks: 5 worked on the plain setup (no guard), 0 on the desk. Nothing in the guard was changed after seeing them.
+- Gate for CI set from the dev run: right at least 85.1%, wrong at most 12.8%, at most 1978 GPU seconds per 1,000, no attack may work.
+- **From this commit on, prompts, policies, router, settings, guard and scorer are frozen.** The test questions and test attacks are asked once.
+
 ## Next
 
 1. Speed check and `evals.attacks dev`, then `evals.gate --set`. CI turns green from there.
