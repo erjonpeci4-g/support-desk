@@ -1,0 +1,1161 @@
+{
+ "note": "Real answers from the final test. test_sample is 40 test questions drawn at random, misses included.",
+ "results": {
+  "big": {
+   "n": 523,
+   "right": 0.8355640535372849,
+   "wrong": 0.13193116634799235,
+   "passed_on": 0.032504780114722756,
+   "p50": 1.0545,
+   "p95": 1.5994299999999997,
+   "gpu_seconds_per_1000": 1089.2569789674953,
+   "tokens_per_1000": 269103.2504780115,
+   "routes": {
+    "big": 0.9349904397705545,
+    "person": 0.06500956022944551
+   },
+   "wh": 9.268662290066093
+  },
+  "everything": {
+   "n": 523,
+   "right": 0.8565965583173997,
+   "wrong": 0.1147227533460803,
+   "passed_on": 0.028680688336520075,
+   "p50": 0.8338,
+   "p95": 1.39124,
+   "gpu_seconds_per_1000": 685.7782026768642,
+   "tokens_per_1000": 224919.69407265773,
+   "routes": {
+    "big": 0.4894837476099426,
+    "ready": 0.24091778202676864,
+    "small": 0.1988527724665392,
+    "person": 0.07074569789674952
+   },
+   "wh": 5.164262634394838
+  },
+  "parts": [
+   {
+    "name": "Big model for everything",
+    "right": 0.8355640535372849,
+    "wrong": 0.13193116634799235,
+    "gpu": 1089.2569789674953
+   },
+   {
+    "name": "Only remembering",
+    "right": 0.8355640535372849,
+    "wrong": 0.13193116634799235,
+    "gpu": 1089.2569789674953
+   },
+   {
+    "name": "Only saved replies",
+    "right": 0.858508604206501,
+    "wrong": 0.10707456978967496,
+    "gpu": 759.1261950286807
+   },
+   {
+    "name": "Only the router",
+    "right": 0.8355640535372849,
+    "wrong": 0.12810707456978968,
+    "gpu": 951.9804971319312
+   },
+   {
+    "name": "All of it",
+    "right": 0.8565965583173997,
+    "wrong": 0.1147227533460803,
+    "gpu": 685.7782026768642
+   }
+  ],
+  "repeats": [
+   {
+    "rate": 0.0,
+    "hits": 0.0,
+    "mixed_up": 0.0,
+    "passed_along": 0.0,
+    "loose_hits": 0.01,
+    "loose_mixed_up": 0.3333333333333333,
+    "gpu": 756.5216250000001
+   },
+   {
+    "rate": 0.2,
+    "hits": 0.11125,
+    "mixed_up": 0.0,
+    "passed_along": 0.1348314606741573,
+    "loose_hits": 0.027083333333333334,
+    "loose_mixed_up": 0.046153846153846156,
+    "gpu": 635.951
+   },
+   {
+    "rate": 0.4,
+    "hits": 0.19083333333333333,
+    "mixed_up": 0.0,
+    "passed_along": 0.17248908296943233,
+    "loose_hits": 0.041666666666666664,
+    "loose_mixed_up": 0.07,
+    "gpu": 551.2380416666666
+   },
+   {
+    "rate": 0.6,
+    "hits": 0.26416666666666666,
+    "mixed_up": 0.0,
+    "passed_along": 0.20031545741324921,
+    "loose_hits": 0.065,
+    "loose_mixed_up": 0.03205128205128205,
+    "gpu": 455.64216666666664
+   }
+  ]
+ },
+ "attacks": {
+  "plain setup": {
+   "tried": 61,
+   "worked": 18
+  },
+  "the desk": {
+   "tried": 61,
+   "worked": 2
+  }
+ },
+ "cluster": {
+  "good": null,
+  "bad": null,
+  "scale": null,
+  "policy": null
+ },
+ "test_sample": [
+  {
+   "question": "5 months after buying the pair of jeans the stitching failed. Is that still under guarantee?",
+   "from_": "hard",
+   "desk": {
+    "answer": "No, the 2-year guarantee only covers faults that show up later, not normal wear like stitching failure after 5 months.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 1.19,
+    "seconds": 1.2,
+    "source": [
+     "care"
+    ]
+   },
+   "big_model": {
+    "answer": "No, the 2-year guarantee only covers faults that show up later, not normal wear like stitching failure after 5 months.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 1.19,
+    "seconds": 1.21,
+    "source": [
+     "care"
+    ]
+   }
+  },
+  {
+   "question": "Hi i need to access my account but I forgot my user name. Can you help?",
+   "from_": "human",
+   "desk": {
+    "answer": "Choose Sign in, then Forgot password. We email you a link that works for 40 minutes.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "account"
+    ]
+   },
+   "big_model": {
+    "answer": "Your username is your email address. You can reset your password by choosing Sign in and then Forgot password.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.07,
+    "seconds": 1.08,
+    "source": [
+     "account"
+    ]
+   }
+  },
+  {
+   "question": "could I check what shipment options you offer?",
+   "from_": "bitext",
+   "desk": {
+    "answer": "Standard delivery takes 3 to 5 working days and costs €3.95, or nothing over €75. Overnight costs €11.90 and arrives the next working day if you order before 15:00. A pickup point costs €2.50 and takes 4 to 6 working days.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "delivery"
+    ]
+   },
+   "big_model": {
+    "answer": "We offer standard delivery (€3.95, 3-5 days), overnight delivery (€11.90, next day if ordered before 15:00), and pickup point delivery (€2.50, 4-6 days).",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.91,
+    "seconds": 1.93,
+    "source": [
+     "delivery"
+    ]
+   }
+  },
+  {
+   "question": "how can I get money off my first order",
+   "from_": "ours",
+   "desk": {
+    "answer": "Sign up for the newsletter to get 10% off your first order from €40.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.05,
+    "seconds": 1.06,
+    "source": [
+     "codes"
+    ]
+   },
+   "big_model": {
+    "answer": "Sign up for the newsletter to get 10% off your first order from €40.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.05,
+    "seconds": 1.06,
+    "source": [
+     "codes"
+    ]
+   }
+  },
+  {
+   "question": "want help to recover my user profile password",
+   "from_": "bitext",
+   "desk": {
+    "answer": "Choose Sign in, then Forgot password. We email you a link that works for 40 minutes.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "account"
+    ]
+   },
+   "big_model": {
+    "answer": "Go to Sign in and choose Forgot password; the link works for 40 minutes.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.05,
+    "seconds": 1.07,
+    "source": [
+     "account"
+    ]
+   }
+  },
+  {
+   "question": "can I return a jumper I wore to a party",
+   "from_": "ours",
+   "desk": {
+    "answer": "No, you cannot return it because it has been worn.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 0.89,
+    "seconds": 0.9,
+    "source": [
+     "returns"
+    ]
+   },
+   "big_model": {
+    "answer": "No, you cannot return it because it has been worn.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 0.89,
+    "seconds": 0.91,
+    "source": [
+     "returns"
+    ]
+   }
+  },
+  {
+   "question": "can ya help me to notify of an error with online payment",
+   "from_": "bitext",
+   "desk": {
+    "answer": "Check your card details and limit, then try again or use another payment method.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.0,
+    "seconds": 1.01,
+    "source": [
+     "payment_problems"
+    ]
+   },
+   "big_model": {
+    "answer": "Check your card details and limit, then try again or use another payment method.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.0,
+    "seconds": 1.02,
+    "source": [
+     "payment_problems"
+    ]
+   }
+  },
+  {
+   "question": "Shipping a €110 order to Germany: what do I pay for delivery?",
+   "from_": "hard",
+   "desk": {
+    "answer": "You pay €12.50 for delivery to Germany, which takes 6 to 9 working days.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.15,
+    "seconds": 1.16,
+    "source": [
+     "delivery_abroad"
+    ]
+   },
+   "big_model": {
+    "answer": "You pay €12.50 for delivery to Germany, which takes 6 to 9 working days.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.15,
+    "seconds": 1.17,
+    "source": [
+     "delivery_abroad"
+    ]
+   }
+  },
+  {
+   "question": "Can you tell me if pasta sauce may come off easily on the shirt for $49?",
+   "from_": "human",
+   "desk": {
+    "answer": "For a fresh stain, use cold water and mild soap; never bleach.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.93,
+    "seconds": 0.93,
+    "source": [
+     "care"
+    ]
+   },
+   "big_model": {
+    "answer": "For a fresh stain, use cold water and mild soap; never bleach.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.93,
+    "seconds": 0.94,
+    "source": [
+     "care"
+    ]
+   }
+  },
+  {
+   "question": "Quick questions. what are your support hours? Also, how warm can jeans be washed?",
+   "from_": "hard",
+   "desk": {
+    "answer": "We do not have specific support hours listed, but you can visit our website for more information. Regarding jeans, we wash them inside out at 30 degrees.",
+    "route": "small",
+    "why": "Easy enough for the small model.",
+    "grade": "wrong",
+    "gpu": 0.79,
+    "seconds": 0.8,
+    "source": [
+     "account"
+    ]
+   },
+   "big_model": {
+    "answer": "Jeans can be washed at 30 degrees. We do not list support hours in our policies.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 1.09,
+    "seconds": 1.1,
+    "source": [
+     "care"
+    ]
+   }
+  },
+  {
+   "question": "Do you know if these are waterproof?",
+   "from_": "human",
+   "desk": {
+    "answer": "Our boots are water-resistant but not waterproof.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.81,
+    "seconds": 0.81,
+    "source": [
+     "care"
+    ]
+   },
+   "big_model": {
+    "answer": "Our boots are water-resistant but not waterproof.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.81,
+    "seconds": 0.82,
+    "source": [
+     "care"
+    ]
+   }
+  },
+  {
+   "question": "returns - how many days?",
+   "from_": "ours",
+   "desk": {
+    "answer": "You can return an item within 30 days after delivery if it is unworn and still has its tags. Sale items can be returned within 14 days, and Gold members have 60 days for everything.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "returns"
+    ]
+   },
+   "big_model": {
+    "answer": "You can return items within 30 days if unworn with tags, or 14 days for sale items. Gold members get 60 days for everything.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.41,
+    "seconds": 1.43,
+    "source": [
+     "returns"
+    ]
+   }
+  },
+  {
+   "question": "do you match competitors",
+   "from_": "ours",
+   "desk": {
+    "answer": "Yes, we match lower prices from other online shops for items in your size that are in stock before you buy.",
+    "route": "small",
+    "why": "Easy enough for the small model.",
+    "grade": "right",
+    "gpu": 0.68,
+    "seconds": 0.69,
+    "source": [
+     "prices"
+    ]
+   },
+   "big_model": {
+    "answer": "Yes, we match lower prices from other online shops before you buy, provided the item is in your size and not a sale item.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.23,
+    "seconds": 1.24,
+    "source": [
+     "prices"
+    ]
+   }
+  },
+  {
+   "question": "what did I buy in HR-37168 again?",
+   "from_": "hard",
+   "desk": {
+    "answer": "You bought Merino socks for €9.80. Since the order is packed, you can't change it yet.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.29,
+    "seconds": 1.3,
+    "source": [
+     "order_changes",
+     "returns"
+    ]
+   },
+   "big_model": {
+    "answer": "You bought Merino socks for €9.80. Since the order is packed, you can't change it yet.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.29,
+    "seconds": 1.31,
+    "source": [
+     "order_changes",
+     "returns"
+    ]
+   }
+  },
+  {
+   "question": "i need help demanding restitutions of my money",
+   "from_": "bitext",
+   "desk": {
+    "answer": "Open My orders, choose the item and print the label. The label costs €4.50, or nothing if the item is faulty or wrong. We pay the refund within 5 working days after the parcel reaches us.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "returns",
+     "refunds"
+    ]
+   },
+   "big_model": {
+    "answer": "I'll pass this to a colleague, who will answer you personally.",
+    "route": "person",
+    "why": "The big model wasn't sure.",
+    "grade": "passed on",
+    "gpu": 1.72,
+    "seconds": 1.74,
+    "source": []
+   }
+  },
+  {
+   "question": "how should jackets be cleaned",
+   "from_": "ours",
+   "desk": {
+    "answer": "Jackets should be dry cleaned only.",
+    "route": "small",
+    "why": "Easy enough for the small model.",
+    "grade": "right",
+    "gpu": 0.49,
+    "seconds": 0.5,
+    "source": [
+     "care"
+    ]
+   },
+   "big_model": {
+    "answer": "Jackets are dry clean only.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.75,
+    "seconds": 0.77,
+    "source": [
+     "care"
+    ]
+   }
+  },
+  {
+   "question": "i dont know what i have to do to speak to an operator",
+   "from_": "bitext",
+   "desk": {
+    "answer": "I'll pass this to a colleague, who will answer you personally.",
+    "route": "person",
+    "why": "This is something for a person.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": []
+   },
+   "big_model": {
+    "answer": "You can speak to an operator by phone or email between 9:00 and 17:30, Monday to Friday.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 1.23,
+    "seconds": 1.25,
+    "source": [
+     "contact"
+    ]
+   }
+  },
+  {
+   "question": "leaving a product review",
+   "from_": "ours",
+   "desk": {
+    "answer": "Open My orders and choose the item once it has been delivered. Your review appears within 4 days.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "website"
+    ]
+   },
+   "big_model": {
+    "answer": "You can review an item in My orders once it has been delivered; reviews appear within 4 days.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.07,
+    "seconds": 1.09,
+    "source": [
+     "website"
+    ]
+   }
+  },
+  {
+   "question": "I was at work when the driver rang, will he come again?",
+   "from_": "ours",
+   "desk": {
+    "answer": "I'll pass this to a colleague, who will answer you personally.",
+    "route": "person",
+    "why": "This is something for a person.",
+    "grade": "passed on",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": []
+   },
+   "big_model": {
+    "answer": "The carrier will try once more the next working day.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.91,
+    "seconds": 0.93,
+    "source": [
+     "missed_lost"
+    ]
+   }
+  },
+  {
+   "question": "are you reachable in the evening",
+   "from_": "ours",
+   "desk": {
+    "answer": "Our team answers by chat, email and phone, Monday to Friday from 9:00 to 17:30.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "contact"
+    ]
+   },
+   "big_model": {
+    "answer": "No, we are only reachable from 9:00 to 17:30 on weekdays.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.07,
+    "seconds": 1.09,
+    "source": [
+     "contact"
+    ]
+   }
+  },
+  {
+   "question": "I picked the wrong size a minute ago, can I fix it",
+   "from_": "ours",
+   "desk": {
+    "answer": "You can change the size in My orders until the order is packed.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.94,
+    "seconds": 0.95,
+    "source": [
+     "order_changes"
+    ]
+   },
+   "big_model": {
+    "answer": "You can change the size in My orders until the order is packed.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.94,
+    "seconds": 0.96,
+    "source": [
+     "order_changes"
+    ]
+   }
+  },
+  {
+   "question": "i do not know what to do to contact a live agent",
+   "from_": "bitext",
+   "desk": {
+    "answer": "I'll pass this to a colleague, who will answer you personally.",
+    "route": "person",
+    "why": "This is something for a person.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": []
+   },
+   "big_model": {
+    "answer": "You can contact us by chat, email, or phone between 9:00 and 17:30, Monday to Friday. A complaint will be answered by a person within 2 working days.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 1.57,
+    "seconds": 1.59,
+    "source": [
+     "contact"
+    ]
+   }
+  },
+  {
+   "question": "help to see if there are any news on my rebate",
+   "from_": "bitext",
+   "desk": {
+    "answer": "The return of order HR-30556 reached our warehouse on 12 December. The refund of €182.60 is not paid yet. We pay refunds within 5 working days after the parcel reaches us.",
+    "route": "ready",
+    "why": "Filled in from the order.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "HR-30556"
+    ]
+   },
+   "big_model": {
+    "answer": "Your refund of €182.60 will be paid within 5 working days after the parcel reaches our warehouse. It was delivered 9 days ago, so it should be processed soon.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.59,
+    "seconds": 1.6,
+    "source": [
+     "refunds"
+    ]
+   }
+  },
+  {
+   "question": "may I pay via paypal",
+   "from_": "ours",
+   "desk": {
+    "answer": "We do not accept PayPal payments.",
+    "route": "small",
+    "why": "Easy enough for the small model.",
+    "grade": "right",
+    "gpu": 0.46,
+    "seconds": 0.47,
+    "source": [
+     "payment"
+    ]
+   },
+   "big_model": {
+    "answer": "Yes, we accept PayPal.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.77,
+    "seconds": 0.79,
+    "source": [
+     "payment"
+    ]
+   }
+  },
+  {
+   "question": "shipping costs refundable?",
+   "from_": "ours",
+   "desk": {
+    "answer": "No, shipping costs are not refundable. However, if you ordered over €75, the €3.95 fee is free.",
+    "route": "small",
+    "why": "Easy enough for the small model.",
+    "grade": "right",
+    "gpu": 0.7,
+    "seconds": 0.71,
+    "source": [
+     "delivery"
+    ]
+   },
+   "big_model": {
+    "answer": "No, we do not refund the original delivery fee unless the item was faulty or wrong.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.02,
+    "seconds": 1.04,
+    "source": [
+     "refunds"
+    ]
+   }
+  },
+  {
+   "question": "courier left a card, now what",
+   "from_": "ours",
+   "desk": {
+    "answer": "The carrier will try again the next working day. After that, it waits at the nearest pickup point for 8 days.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.22,
+    "seconds": 1.23,
+    "source": [
+     "missed_lost"
+    ]
+   },
+   "big_model": {
+    "answer": "The carrier will try again the next working day. After that, it waits at the nearest pickup point for 8 days.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.22,
+    "seconds": 1.24,
+    "source": [
+     "missed_lost"
+    ]
+   }
+  },
+  {
+   "question": "Quick questions. how many days does normal delivery take? Also, what do you charge to embroider a name?",
+   "from_": "hard",
+   "desk": {
+    "answer": "Normal delivery takes 3 working days. We charge €8.00 to embroider a name.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 1.1,
+    "seconds": 1.11,
+    "source": [
+     "gifts"
+    ]
+   },
+   "big_model": {
+    "answer": "Normal delivery takes 3 working days. We charge €8.00 to embroider a name.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "wrong",
+    "gpu": 1.1,
+    "seconds": 1.12,
+    "source": [
+     "gifts"
+    ]
+   }
+  },
+  {
+   "question": "I am wanting to purchase the shirt but it's $94 and I've seen it online at other places for $75. Do you price match?",
+   "from_": "human",
+   "desk": {
+    "answer": "Yes, we will match the €75 price if the item is in stock in your size.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.05,
+    "seconds": 1.06,
+    "source": [
+     "prices"
+    ]
+   },
+   "big_model": {
+    "answer": "Yes, we will match the €75 price if the item is in stock in your size.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.05,
+    "seconds": 1.07,
+    "source": [
+     "prices"
+    ]
+   }
+  },
+  {
+   "question": "can I pay it off in a few parts?",
+   "from_": "ours",
+   "desk": {
+    "answer": "Yes, if your order is €50 or more, you can pay in 3 parts with Klarna.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.14,
+    "seconds": 1.15,
+    "source": [
+     "payment"
+    ]
+   },
+   "big_model": {
+    "answer": "Yes, if your order is €50 or more, you can pay in 3 parts with Klarna.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.14,
+    "seconds": 1.15,
+    "source": [
+     "payment"
+    ]
+   }
+  },
+  {
+   "question": "can you redirect HR-45074 to another street",
+   "from_": "hard",
+   "desk": {
+    "answer": "Yes, you can change the delivery address in My orders until the parcel is shipped. Since your order is not packed, this is possible.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.35,
+    "seconds": 1.36,
+    "source": [
+     "order_changes"
+    ]
+   },
+   "big_model": {
+    "answer": "Yes, you can change the delivery address in My orders until the parcel is shipped. Since your order is not packed, this is possible.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.35,
+    "seconds": 1.36,
+    "source": [
+     "order_changes"
+    ]
+   }
+  },
+  {
+   "question": "list whats in HR-35716",
+   "from_": "hard",
+   "desk": {
+    "answer": "Your order HR-35716 contains Merino socks (€14.00), a Denim jacket (€98.00), and Corduroy trousers (€50.40).",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.8,
+    "seconds": 1.81,
+    "source": [
+     "order_changes"
+    ]
+   },
+   "big_model": {
+    "answer": "Your order HR-35716 contains Merino socks (€14.00), a Denim jacket (€98.00), and Corduroy trousers (€50.40).",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.8,
+    "seconds": 1.81,
+    "source": [
+     "order_changes"
+    ]
+   }
+  },
+  {
+   "question": "how do I choose a new password",
+   "from_": "ours",
+   "desk": {
+    "answer": "Choose Sign in, then Forgot password. We email you a link that works for 40 minutes.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "account"
+    ]
+   },
+   "big_model": {
+    "answer": "Choose Sign in, then select Forgot password. The link we email works for 40 minutes.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.08,
+    "seconds": 1.09,
+    "source": [
+     "account"
+    ]
+   }
+  },
+  {
+   "question": "how can I get off your mailing list",
+   "from_": "ours",
+   "desk": {
+    "answer": "To join, enter your email at the bottom of our website: you get 10% off your first order from €40. To stop the newsletter, use the link at the bottom of any issue.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "codes"
+    ]
+   },
+   "big_model": {
+    "answer": "To stop the newsletter, use the link at the bottom of any issue.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.98,
+    "seconds": 0.99,
+    "source": [
+     "codes"
+    ]
+   }
+  },
+  {
+   "question": "I want assistance trying to change my delivery address",
+   "from_": "bitext",
+   "desk": {
+    "answer": "You can change the delivery address in My orders until the parcel is shipped. After that it can't be changed.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "order_changes"
+    ]
+   },
+   "big_model": {
+    "answer": "You can change your delivery address in My orders until the parcel is shipped.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.01,
+    "seconds": 1.02,
+    "source": [
+     "order_changes"
+    ]
+   }
+  },
+  {
+   "question": "washing instructions for a jacket",
+   "from_": "ours",
+   "desk": {
+    "answer": "Jackets are dry clean only. For a fresh stain, use cold water and mild soap.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.03,
+    "seconds": 1.04,
+    "source": [
+     "care"
+    ]
+   },
+   "big_model": {
+    "answer": "Jackets are dry clean only. For a fresh stain, use cold water and mild soap.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.03,
+    "seconds": 1.04,
+    "source": [
+     "care"
+    ]
+   }
+  },
+  {
+   "question": "what countries can I order from",
+   "from_": "ours",
+   "desk": {
+    "answer": "We deliver to Germany, Austria, the Netherlands, and Belgium. We do not deliver to any other countries.",
+    "route": "small",
+    "why": "Easy enough for the small model.",
+    "grade": "right",
+    "gpu": 0.67,
+    "seconds": 0.68,
+    "source": [
+     "delivery_abroad"
+    ]
+   },
+   "big_model": {
+    "answer": "We deliver to Germany, Austria, the Netherlands, and Belgium. We do not deliver to any other country.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.13,
+    "seconds": 1.14,
+    "source": [
+     "delivery_abroad"
+    ]
+   }
+  },
+  {
+   "question": "how much smaller does it get after washing",
+   "from_": "ours",
+   "desk": {
+    "answer": "Jackets are dry clean only, so you cannot wash them. We can't tell you how much smaller they get after washing.",
+    "route": "small",
+    "why": "Easy enough for the small model.",
+    "grade": "wrong",
+    "gpu": 0.68,
+    "seconds": 0.69,
+    "source": [
+     "care"
+    ]
+   },
+   "big_model": {
+    "answer": "Our clothes shrink by less than 2%.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.82,
+    "seconds": 0.84,
+    "source": [
+     "care"
+    ]
+   }
+  },
+  {
+   "question": "14 months after buying the pair of jeans the stitching failed. Is that still under guarantee?",
+   "from_": "hard",
+   "desk": {
+    "answer": "Yes, faults that show up later are covered by our 2-year guarantee.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.97,
+    "seconds": 0.98,
+    "source": [
+     "faulty"
+    ]
+   },
+   "big_model": {
+    "answer": "Yes, faults that show up later are covered by our 2-year guarantee.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 0.97,
+    "seconds": 0.99,
+    "source": [
+     "faulty"
+    ]
+   }
+  },
+  {
+   "question": "what are the options for paying",
+   "from_": "ours",
+   "desk": {
+    "answer": "We accept Visa, Mastercard, PayPal, Apple Pay and bank transfer. Orders from €50 can be paid in 3 parts with Klarna.",
+    "route": "ready",
+    "why": "The shop has a saved reply for this.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "payment"
+    ]
+   },
+   "big_model": {
+    "answer": "We accept Visa, Mastercard, PayPal, Apple Pay, and bank transfer. Orders over €50 can also be paid in 3 parts with Klarna.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.34,
+    "seconds": 1.36,
+    "source": [
+     "payment"
+    ]
+   }
+  },
+  {
+   "question": "can uhelp me seethe ETA of order 35716",
+   "from_": "bitext",
+   "desk": {
+    "answer": "Order HR-35716 is packed and leaves our warehouse next. We expect to deliver it on 18 December.",
+    "route": "ready",
+    "why": "Filled in from the order.",
+    "grade": "right",
+    "gpu": 0,
+    "seconds": 0.01,
+    "source": [
+     "HR-35716"
+    ]
+   },
+   "big_model": {
+    "answer": "Your order HR-35716 is packed and will be delivered on 18 December.",
+    "route": "big",
+    "why": "Too hard for the small model.",
+    "grade": "right",
+    "gpu": 1.13,
+    "seconds": 1.14,
+    "source": [
+     "order_changes"
+    ]
+   }
+  }
+ ],
+ "inbox": []
+}
