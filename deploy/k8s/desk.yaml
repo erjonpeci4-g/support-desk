@@ -49,7 +49,7 @@ spec:
       maxUnavailable: 0
       steps:
         - setWeight: 30
-        - pause: {duration: 40s}  # time for the checker to ask the new copy enough questions
+        - pause: {duration: 60s}  # time for the checker to ask the new copy enough questions
         - analysis:
             templates: [{templateName: quality}]
             args: [{name: hash, valueFrom: {podTemplateHashValue: Latest}}]

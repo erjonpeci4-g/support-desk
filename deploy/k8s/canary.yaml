@@ -9,12 +9,12 @@ spec:
       interval: 10s
       count: 4
       failureLimit: 1
-      inconclusiveLimit: 4
+      inconclusiveLimit: 1  # no answers to judge is not a pass: the release then stops and waits for a person
       successCondition: len(result) > 0 && result[0] >= 0.85
       failureCondition: len(result) > 0 && result[0] < 0.85
       provider:
         prometheus:
-          address: http://prometheus:9090
+          address: http://prometheus.support-desk:9090  # full name: the release controller lives in another namespace
           # needs at least 15 answers before it says anything
           query: |
             sum(desk_check_questions_total{result="right",hash="{{args.hash}}"}) / (sum(desk_check_questions_total{hash="{{args.hash}}"}) >= 15)
@@ -25,6 +25,6 @@ spec:
       successCondition: len(result) == 0 || isNaN(result[0]) || result[0] < 0.1
       provider:
         prometheus:
-          address: http://prometheus:9090
+          address: http://prometheus.support-desk:9090  # full name: the release controller lives in another namespace
           query: |
             sum(desk_model_errors_total{hash="{{args.hash}}"}) / sum(desk_answers_total{hash="{{args.hash}}"})
