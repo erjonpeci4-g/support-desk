@@ -41,7 +41,7 @@ async def main():
     embed([q["text"] for q in qs])
     for model in ("small", "big"):
         for way, (prompt.EXAMPLES, prompt.schema, prompt.messages, shown) in WAYS.items():
-            g = Gateway(models=Models(), embed=embed, use=("guard", "small") if model == "small" else ("guard",), small=-1, policies_shown=shown)
+            g = Gateway(models=Models(), embed=embed, use=("guard", "small") if model == "small" else ("guard",), small=-1, small_sees=shown, big_sees=shown)
             g.escalate = False
             gate, t = asyncio.Semaphore(2), time.time()
 

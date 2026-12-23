@@ -1,5 +1,6 @@
 """Asks both models every question and records the answers. Needs the graphics card, so run it through the queue.
 
+python -m evals.record sees           dev questions with 2 and with 4 policies; keeps the better number for each model in desk/settings.json
 python -m evals.record train dev      four at a time, to learn from
 python -m evals.record test           one at a time, so the seconds are clean
 Add --big or --small to ask only that model.
@@ -17,12 +18,13 @@ from evals.grade import grade
 from evals.recorded import Recorded
 
 RUNS = Path(__file__).resolve().parent / "runs"
+SETTINGS = RUNS.parent.parent / "desk/settings.json"
 
 
-async def one_model(split, model, rec, embed, at_once):
+async def one_model(split, model, rec, embed, at_once, **changes):
     """Every question straight to one model, with the same search, orders and answer checks as in the real desk."""
     qs = questions(split)
-    g = Gateway(models=rec, embed=embed, use=("small",) if model == "small" else (), small=-1)
+    g = Gateway(models=rec, embed=embed, use=("small",) if model == "small" else (), small=-1, **changes)
     g.escalate = False
     gate = asyncio.Semaphore(at_once)
 
@@ -40,8 +42,25 @@ async def one_model(split, model, rec, embed, at_once):
     return rows
 
 
+async def sees(rec):
+    """How many policies each model should see, decided on the dev questions: the most right answers, and the fewer policies if equal."""
+    out = json.loads(SETTINGS.read_text())
+    for model in ("small", "big"):
+        tried = {}
+        for n in (2, 4):
+            print(f"{model}, {n} policies:", end=" ")
+            tried[n] = await one_model("dev", model, rec, None, 4, **{f"{model}_sees": n})
+            rec.save()
+        out[f"{model}_sees"] = max(tried, key=lambda n: (sum(x["grade"] == "right" for x in tried[n]), -n))
+        (RUNS / f"{model}-dev.json").write_text(json.dumps(tried[out[f"{model}_sees"]], ensure_ascii=False, indent=0), encoding="utf-8")
+    SETTINGS.write_text(json.dumps(out))
+    print(out, flush=True)
+
+
 async def main(splits, live=True, which=("small", "big")):
     embed = None
+    if "sees" in splits:
+        return await sees(Recorded("dev", Models()))
     for split in splits:
         rec = Recorded(split, Models() if live else None)
         for model in which:

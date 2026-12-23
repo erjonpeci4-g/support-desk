@@ -1,1 +1,1 @@
-{"person": 0.5, "ready": 0.7, "small": 0.8, "same": 0.9, "attack": 0.9, "policies_shown": 2}
+{"person": 0.5, "ready": 0.7, "small": 0.8, "same": 0.9, "attack": 0.9, "small_sees": 2, "big_sees": 4}

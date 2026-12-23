@@ -125,11 +125,10 @@ class Gateway:
                 return self.done(r, "ready", self.order_reply(o), [o["id"]], "Filled in from the order.")
 
         with self.step(r, "find policies") as st:
-            shown = self.search(text, vector, self.policies.all(), s["policies_shown"], self.router.policy(p))
+            shown = self.search(text, vector, self.policies.all(), max(s["small_sees"], s["big_sees"]), self.router.policy(p))
             st["result"] = ", ".join(shown)
         r["shown"] = shown
         versions = dict(self.policies.versions)
-        ctx = self.context(shown, found, missing, r["customer"])
         easy = self.router.small(vector, text, p)
         r["easy"] = round(easy, 3)
         order = ["small", "big"] if "small" in self.use and easy >= s["small"] else ["big"]
@@ -137,7 +136,9 @@ class Gateway:
         if not self.escalate:
             order = order[:1]
         for model in order:
-            reply, problem = await self.ask(r, model, text, ctx, shown + [o["id"] for o in found], ids + [o["id"] for o in found])
+            sees = r["shown"] = shown[:s[model + "_sees"]]  # more policies to read confuse the small model
+            ctx = self.context(sees, found, missing, r["customer"])
+            reply, problem = await self.ask(r, model, text, ctx, sees + [o["id"] for o in found], ids + [o["id"] for o in found])
             if not problem:
                 if reply["needs_person"]:
                     if model == "small" and self.escalate:

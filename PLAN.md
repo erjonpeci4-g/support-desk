@@ -68,6 +68,6 @@ The quality gate in GitHub Actions fails until step 3, because no answers are re
 | + examples, writes the rule first | 70.0% | 26.7% | 87.5% | 6.7% |
 | + examples, rule first, 2 policies | 65.0% | 30.8% | 88.3% | 7.5% |
 
-Chosen for both: worked examples and 2 policies. Writing the rule first made the small model worse, and the big one's difference is smaller than the range.
+Chosen for both: worked examples. The number of policies is decided again on the dev questions, for each model: the router was trained on the training questions, so it always puts the right policy first there. On the dev questions the right policy is among the first 2 in 220 of 227, among the first 4 in all 227. Writing the rule first made the small model worse, and the big one's difference is smaller than the range.
 A new server's first minute is about ten times slower and had two time-outs, so the servers now warm up first.
 In the cluster, Kubernetes set `DESK_PORT` by itself and the desk crashed on it: `enableServiceLinks: false`. Grafana's slim image fetched its plugins at every start: now they are in an image of our own.

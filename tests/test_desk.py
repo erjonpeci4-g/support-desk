@@ -168,7 +168,7 @@ def test_cache_entries_survive_the_trip_to_redis(embed):
 
 
 def test_prompt_marks_the_message_as_text():
-    assert prompt.messages("hi", "ctx")[1]["content"].endswith('"""\nhi\n"""')
+    assert prompt.messages("hi", "ctx")[-1]["content"].endswith('"""\nhi\n"""')
 
 
 def test_grader():
