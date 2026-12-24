@@ -57,7 +57,7 @@ def scale():
             copies.append((round(time.time() - t0), n))
             print("copies", copies[-1], flush=True)
     with ThreadPoolExecutor(1) as pool:
-        for rate in (10, 60, 120):
+        for rate in (10, 60, 120, 240, 360):
             f = pool.submit(subprocess.run, [sys.executable, "-m", "load.load", URL, "--rate", str(rate), "--seconds", "60" if rate > 10 else "20", "--mix", "cheap"], capture_output=True, text=True, cwd=ROOT)
             while not f.done():
                 count()
