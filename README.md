@@ -2,7 +2,29 @@
 
 Answers the customers of a small online shop from the shop's own policies and orders, with as little computing per answer as each question needs. When it isn't sure, it hands over to a person.
 
-The final measurements are still running, results follow here.
+![The inbox: each answer shows who gave it, from which policy, and what it cost](handoff/shots/2-answer.png)
+
+## Results
+
+523 test questions, asked once after every setting was frozen. Compared with sending everything to the bigger model:
+
+| | Everything to the big model | Support Desk |
+|---|---|---|
+| Right | 83.6% | 85.7% |
+| Wrong | 13.2% | 11.5% |
+| Handed over although it had the answer | 3.3% | 2.9% |
+| **Graphics card time, 1,000 answers** | **1,089 s** | **686 s (-37%)** |
+| Slowest 5% wait longer than | 1.60 s | 1.39 s |
+| Tokens, 1,000 answers | 269,000 | 225,000 |
+| Electricity, 1,000 answers | 9.3 Wh | 5.2 Wh |
+
+- **Read it as equal quality for less, not as better quality.** The 2 points are within chance (95% range 0.0 to +4.6), and reading answers by hand showed the scorer is slightly kind to the small model.
+- **About 1 answer in 9 is still wrong.** On hard questions only 59% are right.
+- Saved replies do most of the work: alone -30%. The router alone gives -13%.
+- None of these questions repeat. When 20%, 40% or 60% of the policy questions do, remembering answers saves another 14%, 24% or 35%.
+- Attacks: 2 of 61 worked, against 18 without the guard. None of the 21 attempts to get another customer's data worked.
+- Cost is graphics card time, electricity and tokens, measured on one laptop (RTX 4050, 6 GB). It is not money saved. Electricity is what the card used above idle, on 100 of the questions.
+- Most test questions were written by us or generated (442 of 523); 81 come from real people.
 
 ## How a message is answered
 
@@ -28,7 +50,7 @@ The shop, its customers and its orders are made up. The 12 example messages were
 
 ## The full setup on Kubernetes
 
-Needs Docker, kubectl and about 1.5 GB of downloads. It makes a cluster on your computer with kind, and starts the desk in it with Valkey, Prometheus, Grafana, Jaeger, KEDA and Argo Rollouts.
+This part and the tests are in the repository, not in the zip. Needs Docker, kubectl and about 1.5 GB of downloads. It makes a cluster on your computer with kind, and starts the desk in it with Valkey, Prometheus, Grafana, Jaeger, KEDA and Argo Rollouts.
 
 ```
 python -m deploy.models

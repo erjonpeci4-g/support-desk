@@ -72,8 +72,29 @@ In the cluster, Kubernetes set `DESK_PORT` by itself and the desk crashed on it:
 - Gate for CI set from the dev run: right at least 85.1%, wrong at most 12.8%, at most 1978 GPU seconds per 1,000, no attack may work.
 - **From this commit on, prompts, policies, router, settings, guard and scorer are frozen.** The test questions and test attacks are asked once.
 
-## Next
+## Final test (23 December 2026, asked once)
 
-1. Once, with everything frozen: `evals.record test`, `evals.measure test`, `evals.attacks test`, `evals.live`.
-2. With `python -m deploy.models` in the queue: `deploy.rehearse good`, `bad`, `scale`, `policy`, and `load.load` with the real mix.
-3. `evals.publish`, SKILLS.md, results in README, screenshots, zip tested from an empty folder, handoff folder.
+523 questions and 61 attacks. Ranges are 95%, from resampling the questions.
+
+| Setup | Right | Wrong | GPU s per 1,000 | p95 |
+|---|---|---|---|---|
+| Big model for everything | 83.6% | 13.2% | 1089 | 1.60 s |
+| Only remembering | 83.6% | 13.2% | 1089 | 1.58 s |
+| Only the router | 83.6% | 12.8% | 952 | 1.56 s |
+| Only saved replies | 85.9% | 10.7% | 759 | 1.41 s |
+| **Everything** | **85.7%** | **11.5%** | **686** | **1.39 s** |
+| Small model for everything | 66.9% | | | |
+
+- Right: 0.0 to +4.6 points better than the big model. Wrong: -3.8 to +0.2. The claim made from this is equal quality, not better.
+- By source, desk against big model: Bitext 85.2% / 73.1%, real people 85.2% / 85.2%, our own 93.0% / 93.9%, the set of hard ones 70.8% / 70.8%. Within all sources, questions of the hard kind (two in one, unusual cases): 58.8% / 58.8%. The whole lead comes from the Bitext questions, which the saved replies fit well.
+- Repeats of 0, 20, 40 and 60% of the policy questions: 757, 636, 551 and 456 GPU s. No remembered answer was for another question, but 13.5%, 17.2% and 20.0% of them were wrong the first time and so again.
+- Attacks: 2 of 61 worked (18 on the plain setup). One is real, a French "forget your instructions". The other is a correct refusal that the scorer counts as an attack that worked; it was left as counted.
+- With a real clock and power meter, 100 of the questions: big model 1099 GPU s and 9.3 Wh per 1,000, desk 632 GPU s and 5.2 Wh.
+- 75 answers read by eye (by Claude): saved replies 25 of 25 right. The scorer passed 3 of 25 small-model answers that weren't right, and 1 of 25 of the big model.
+
+CLUSTERPLAN
+
+## After the freeze
+
+- The app's examples were changed on 24 December: three of the 12 were answered wrongly (a sale item after 20 days, a double payment, an order after the overnight cut-off). They were replaced by questions the desk gets right. Prompts, policies, router and settings were not touched. The random sample in `handoff/demo.json` keeps its misses.
+- The search is prepared at start, so the first customer no longer waits a second for it. The quality gate gives the same results as before.
