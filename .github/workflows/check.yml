@@ -32,6 +32,8 @@ jobs:
       - run: kubectl kustomize deploy/k8s > all.yaml
       - run: |
           curl -sSLf https://github.com/yannh/kubeconform/releases/download/v0.7.0/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
-          ./kubeconform -strict -summary -ignore-missing-schemas all.yaml
+          mkdir -p schemas
+          check() { ./kubeconform -strict -summary -ignore-missing-schemas -cache schemas all.yaml; }
+          check || { sleep 15; check; } || { sleep 45; check; }  # it downloads the definitions, and that sometimes fails
       - run: |
           docker run --rm -v "$PWD/deploy/k8s:/etc/prometheus" --entrypoint promtool prom/prometheus:v3.17.0 check config /etc/prometheus/prometheus.yml
