@@ -115,7 +115,23 @@ So the pass mark was set after seeing this one bad release. It is shown to catch
 | 2 | 4.7 s | 0 of 165 | 84% |
 | 4 | 4.5 s | 0 of 311 | 86% |
 
-**Scaling.** Being measured again.
+**Scaling.** Messages that need no model, 60 seconds at each rate, load and cluster on the same laptop. Each run found a fault, which was fixed before the next. The rates run one after another, so a run also starts each rate with the copies left from the one before.
+
+1. Copies too busy to answer the health check were taken out, and their messages made the others fall over: at one point no copy was left. Now a busy copy stays in for longer, and may use a whole processor instead of half (two changes at once, so their effects can't be told apart). This run also sent fewer messages than it said; the load script now keeps its pace.
+2. `cluster-scale-before.json`: 2 copies became 8, and 26% still failed at 120 a second. Every message made its own trip to the shared store, and a copy ran out of connections. The health check used the same ones. Now messages that wait together share one trip, and a copy with 40 messages in work says "try again in a moment" at once.
+3. `cluster-scale-store-fix.json`: no more failures at 120, but copies were removed in the middle of the load, because the queue is empty as soon as there are enough of them. Processor time is now a second signal. The load script reused connections, which stayed with the first two copies; now each message has its own.
+4. `cluster-scale.json`: 2 copies became 8, stayed as long as the load did, shared it evenly, and went back to 2.
+
+| Sent a second | Run 2: failed | Run 3: failed / told to try again | Run 4: failed / told to try again | Run 4: slowest 5% of the rest | Run 4: answered a second |
+|---|---|---|---|---|---|
+| 60 | 0% | 0% / 7% | 0% / 0% | 0.7 s | 59 |
+| 120 | 26% | 0% / 6% | 0% / 31% | 5.2 s | 84 |
+| 240 | 45% | 0% / 67% | 38% / 29% | 5.3 s | 80 |
+| 360 | 61% | 0% / 59% | 65% / 6% | 4.1 s | 107 |
+
+**What this does not show:** that more copies answer many more messages. Two to three copies answered 59 a second, eight answered 80 to 107. One answer took about 25 ms of processor time with two copies and about 90 ms with eight. The load script, the cluster and the copies share one laptop, which may be the reason, but that was not separated. Run 4 also opens a new connection for each message, so it is harder than run 3 and not comparable line by line. The script did not record why messages failed at 240 and 360.
+
+The fix went out through the canary (153 s, 97% right on the checks), a policy change still reached 12 of 12 answers, and the test questions at 4 a second gave 0 of 373 failed, none turned away, 86% right, slowest 5% 9.3 s. That is slower than the 4.5 s above. It was another draw of questions, and 91 of 373 went to the big model instead of 61 of 311; whether that explains all of it was not checked.
 
 ## After the freeze
 

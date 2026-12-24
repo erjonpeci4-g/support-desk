@@ -10,6 +10,8 @@
 
 Always say with it: about 1 answer in 9 is still wrong, most test questions were written by us or generated (81 of 523 come from real people), and the cost is graphics card time, not money.
 
+Don't say that adding copies makes it faster: the cluster adds and removes them by itself, but on one laptop eight copies answered hardly more than three (PLAN.md, "Scaling").
+
 ## Built with
 
 Qwen3.5 2B and 4B on llama.cpp, a trained router on bge-small vectors, FastAPI, Valkey, OpenTelemetry with Jaeger, Prometheus, Grafana, Kubernetes (kind), Argo Rollouts, KEDA, GitHub Actions.
