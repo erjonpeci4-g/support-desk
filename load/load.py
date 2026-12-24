@@ -27,7 +27,8 @@ async def send(a):
         ok = {x["id"] for x in rows if x["route"] == "ready"}
         qs = [q for q in qs if q["id"] in ok]
     out, tasks = [], []
-    async with httpx.AsyncClient(timeout=60, limits=httpx.Limits(max_connections=None, max_keepalive_connections=100)) as http:
+    # a connection for each message, as from different customers: reused ones stay with the copies that were there first
+    async with httpx.AsyncClient(timeout=60, limits=httpx.Limits(max_connections=None, max_keepalive_connections=0)) as http:
         async def go(q):
             t = time.perf_counter()
             try:

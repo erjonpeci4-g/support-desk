@@ -1,0 +1,67 @@
+{
+ "version": "good-45566",
+ "settings": "{}",
+ "seconds": 153,
+ "stable_before": "9d55cfd58",
+ "stable_after": "78db4dd644",
+ "right_by_release": {
+  "9d55cfd58": 0.968421052631579,
+  "78db4dd644": 0.9722222222222222
+ },
+ "log": [
+  {
+   "at": 0,
+   "phase": "Progressing",
+   "step": 0,
+   "stable": "9d55cfd58",
+   "new": "78db4dd644",
+   "taken_back": false,
+   "message": "more replicas need to be updated"
+  },
+  {
+   "at": 7,
+   "phase": "Paused",
+   "step": 1,
+   "stable": "9d55cfd58",
+   "new": "78db4dd644",
+   "taken_back": false,
+   "message": "CanaryPauseStep"
+  },
+  {
+   "at": 97,
+   "phase": "Progressing",
+   "step": 2,
+   "stable": "9d55cfd58",
+   "new": "78db4dd644",
+   "taken_back": false,
+   "message": "more replicas need to be updated"
+  },
+  {
+   "at": 127,
+   "phase": "Progressing",
+   "step": 3,
+   "stable": "9d55cfd58",
+   "new": "78db4dd644",
+   "taken_back": false,
+   "message": "old replicas are pending termination"
+  },
+  {
+   "at": 134,
+   "phase": "Paused",
+   "step": 4,
+   "stable": "9d55cfd58",
+   "new": "78db4dd644",
+   "taken_back": false,
+   "message": "CanaryPauseStep"
+  },
+  {
+   "at": 153,
+   "phase": "Healthy",
+   "step": 5,
+   "stable": "78db4dd644",
+   "new": "78db4dd644",
+   "taken_back": false,
+   "message": ""
+  }
+ ]
+}

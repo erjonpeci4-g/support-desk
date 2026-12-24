@@ -1,5 +1,7 @@
 # More copies when the gateway itself is the bottleneck: messages in work, minus those that only wait for a model.
 # Counting the ones at a model would add copies that can't help, because there is one graphics card however many copies run.
+# That number says at once that it is too much, but falls to nothing as soon as there are enough copies. The processor time they use
+# stays up as long as the messages keep coming, so it keeps the copies. The higher of the two counts.
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata: {name: desk}
@@ -18,3 +20,8 @@ spec:
         serverAddress: http://prometheus.support-desk:9090
         query: sum(avg_over_time(desk_in_flight[15s])) - sum(avg_over_time(desk_at_model[15s]))
         threshold: "3"
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.support-desk:9090
+        query: sum(rate(process_cpu_seconds_total{job="desk"}[20s]))
+        threshold: "0.6"  # of the one processor a copy may use
