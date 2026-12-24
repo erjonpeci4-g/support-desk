@@ -14,7 +14,11 @@ All answer numbers come from 523 test questions that were asked once, after ever
 | **Guardrails**: trick detector, plus a check of every number, link and order in the answer | [desk/guard.py](desk/guard.py), [evals/attacks.py](evals/attacks.py) | 61 attacks: 18 worked on the plain setup, 2 on the desk |
 | **Fallback to a person** | [desk/gateway.py](desk/gateway.py) | 7% of the test questions |
 | **Quality gate in CI** without a graphics card | [evals/gate.py](evals/gate.py), [.github/workflows/check.yml](.github/workflows/check.yml) | Replays recorded answers through the real gateway in about a minute. Stops on lower quality, higher cost or any practice attack that works |
-CLUSTER
+| **Canary release with automatic rollback** (Argo Rollouts) | [deploy/k8s/canary.yaml](deploy/k8s/canary.yaml), [deploy/checker.py](deploy/checker.py) | A release that changed nothing went through in 174 s. One with worse settings (88% right on the check questions) was taken back after 114 s. The first version of this check let the same bad release through, see PLAN.md |
+| **Policy change across copies** | [desk/store.py](desk/store.py) | Changed in one copy, 12 of the next 12 answers had the new value |
+| **Autoscaling on messages in work** (KEDA) | [deploy/k8s/scaling.yaml](deploy/k8s/scaling.yaml) | Being measured again |
+| **Load test** | [load/load.py](load/load.py) | On the cluster, slowest 5%: 1.5 s at half a message a second, 2.3 s at 1, 4.7 s at 2, 4.5 s at 4, none failed. The one graphics card is the limit; at 4 more answers came from the cache, because the rates ran one after another |
+| **Traces, metrics, dashboard and 5 alerts** | [desk/metrics.py](desk/metrics.py), [deploy/k8s/alerts.yml](deploy/k8s/alerts.yml), [deploy/make_dashboard.py](deploy/make_dashboard.py) | Every answer has a trace with its route, tokens and GPU time. With the models stopped, the "model down" alert fired for both. The other four have not been seen to fire |
 
 ## Tried and left out
 

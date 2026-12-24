@@ -1,0 +1,49 @@
+{
+ "version": "bad-27025",
+ "settings": "{\"small\": -1, \"ready\": 0.05}",
+ "seconds": 114,
+ "stable_before": "5787968cd",
+ "stable_after": "5787968cd",
+ "right_by_release": {
+  "5787968cd": 1.0,
+  "6c479978b5": 0.8775510204081632
+ },
+ "log": [
+  {
+   "at": 0,
+   "phase": "Progressing",
+   "step": 0,
+   "stable": "5787968cd",
+   "new": "6c479978b5",
+   "taken_back": false,
+   "message": "more replicas need to be updated"
+  },
+  {
+   "at": 16,
+   "phase": "Paused",
+   "step": 1,
+   "stable": "5787968cd",
+   "new": "6c479978b5",
+   "taken_back": false,
+   "message": "CanaryPauseStep"
+  },
+  {
+   "at": 105,
+   "phase": "Progressing",
+   "step": 2,
+   "stable": "5787968cd",
+   "new": "6c479978b5",
+   "taken_back": false,
+   "message": "more replicas need to be updated"
+  },
+  {
+   "at": 114,
+   "phase": "Degraded",
+   "step": 0,
+   "stable": "5787968cd",
+   "new": "6c479978b5",
+   "taken_back": true,
+   "message": "RolloutAborted: Rollout aborted update to revision 10: Step-based analysis phase error/failed: Metric \"check-questions-right\" assessed Failed due to failed (2) > failureLimit (1)"
+  }
+ ]
+}

@@ -35,11 +35,11 @@ spec:
             - {name: DESK_SETTINGS, value: "{}"}
           startupProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 1, failureThreshold: 60}
           livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6}  # a busy copy is slow, not dead
-          readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 5, timeoutSeconds: 4}
+          readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 5, timeoutSeconds: 4, failureThreshold: 6}  # taking a busy copy out only moves its messages to the others, which then fall over too
           lifecycle: {preStop: {exec: {command: [sleep, "3"]}}}
           resources:
             requests: {cpu: 250m, memory: 350Mi}
-            limits: {cpu: 500m, memory: 700Mi}
+            limits: {cpu: "1", memory: 700Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
   strategy:
     canary:

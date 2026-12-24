@@ -92,7 +92,30 @@ In the cluster, Kubernetes set `DESK_PORT` by itself and the desk crashed on it:
 - With a real clock and power meter, 100 of the questions: big model 1099 GPU s and 9.3 Wh per 1,000, desk 632 GPU s and 5.2 Wh.
 - 75 answers read by eye (by Claude): saved replies 25 of 25 right. The scorer passed 3 of 25 small-model answers that weren't right, and 1 of 25 of the big model.
 
-CLUSTERPLAN
+## On the cluster (24 December)
+
+The model servers ran on the computer itself, because the cluster can't reach the graphics card.
+
+**Releases.** The check asks questions with known answers and stops a release that gets too few right. It took three rounds to work:
+
+1. A good release was taken back: the release controller could not find Prometheus by its short name. A release without any answers to judge counted as passed. Now it uses the full name, and no answers means it waits for a person.
+2. A bad release went through. It got 88% of the check questions right, and the pass mark was 85%. On the dev questions the same settings lose 9 points. The pass mark is now 92%, on at least 40 answers.
+3. Good release through in 174 s, the same bad release taken back after 114 s.
+
+So the pass mark was set after seeing this one bad release. It is shown to catch a loss of about 9 points; a smaller loss may still get through, because there are only 42 check questions.
+
+**Policy change.** Changed in one copy: 12 of the next 12 answers had the new value.
+
+**Load, with the test questions.** 90 seconds each, one after another, so later rates find more answers in the cache:
+
+| Messages a second | Slowest 5% | Failed | Right |
+|---|---|---|---|
+| 0.5 | 1.5 s | 0 of 41 | 83% |
+| 1 | 2.3 s | 0 of 92 | 89% |
+| 2 | 4.7 s | 0 of 165 | 84% |
+| 4 | 4.5 s | 0 of 311 | 86% |
+
+**Scaling.** Being measured again.
 
 ## After the freeze
 

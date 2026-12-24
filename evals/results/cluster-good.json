@@ -1,49 +1,67 @@
 {
- "version": "good-57162",
+ "version": "good-26772",
  "settings": "{}",
- "seconds": 113,
- "stable_before": "5c45cd4f8b",
- "stable_after": "5c45cd4f8b",
+ "seconds": 174,
+ "stable_before": "6f95df657d",
+ "stable_after": "5787968cd",
  "right_by_release": {
-  "5c45cd4f8b": 0.45982142857142855,
-  "54bc5d58cb": 0.9523809523809523
+  "6f95df657d": 1.0,
+  "5787968cd": 1.0
  },
  "log": [
   {
    "at": 0,
    "phase": "Progressing",
    "step": 0,
-   "stable": "5c45cd4f8b",
-   "new": "54bc5d58cb",
+   "stable": "6f95df657d",
+   "new": "5787968cd",
    "taken_back": false,
    "message": "more replicas need to be updated"
   },
   {
-   "at": 9,
+   "at": 19,
    "phase": "Paused",
    "step": 1,
-   "stable": "5c45cd4f8b",
-   "new": "54bc5d58cb",
+   "stable": "6f95df657d",
+   "new": "5787968cd",
    "taken_back": false,
    "message": "CanaryPauseStep"
   },
   {
-   "at": 49,
+   "at": 109,
    "phase": "Progressing",
    "step": 2,
-   "stable": "5c45cd4f8b",
-   "new": "54bc5d58cb",
+   "stable": "6f95df657d",
+   "new": "5787968cd",
    "taken_back": false,
    "message": "more replicas need to be updated"
   },
   {
-   "at": 113,
-   "phase": "Degraded",
-   "step": 0,
-   "stable": "5c45cd4f8b",
-   "new": "54bc5d58cb",
-   "taken_back": true,
-   "message": "RolloutAborted: Rollout aborted update to revision 3: Step-based analysis phase error/failed: Metric \"check-questions-right\" assessed Error due to consecutiveErrors (5) > consecutiveErrorLimit (4): \"Error Message: Post \"http://prometheus:9090/api/v1/query\": dial tcp: lookup prometheus on 10.96.0.10:53: server misbehaving\""
+   "at": 140,
+   "phase": "Progressing",
+   "step": 3,
+   "stable": "6f95df657d",
+   "new": "5787968cd",
+   "taken_back": false,
+   "message": "old replicas are pending termination"
+  },
+  {
+   "at": 154,
+   "phase": "Paused",
+   "step": 4,
+   "stable": "6f95df657d",
+   "new": "5787968cd",
+   "taken_back": false,
+   "message": "CanaryPauseStep"
+  },
+  {
+   "at": 174,
+   "phase": "Healthy",
+   "step": 5,
+   "stable": "5787968cd",
+   "new": "5787968cd",
+   "taken_back": false,
+   "message": ""
   }
  ]
 }
