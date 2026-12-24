@@ -14,7 +14,7 @@ def words(t):
 
 class Search:
     def __init__(self, embed):
-        self.embed, self.key = embed, None
+        self.embed, self.key, self.known = embed, None, {}
 
     def index(self, policies):
         key = tuple(p["version"] for p in policies)
@@ -27,7 +27,9 @@ class Search:
             for s in re.split(r"(?<=[.:]) (?=[A-Z])", p["text"]):
                 self.owner.append(n)
                 texts.append(f"{p['title']}: {s}")
-        self.owner, self.vec = np.array(self.owner), self.embed(texts)
+        new = [t for t in texts if t not in self.known]  # after a policy change only the changed sentences
+        self.known.update(zip(new, self.embed(new)) if new else ())
+        self.owner, self.vec = np.array(self.owner), np.array([self.known[t] for t in texts])
         self.docs = [Counter(words(p["title"] + " " + p["text"])) for p in policies]
         self.length = [sum(d.values()) for d in self.docs]
         seen = Counter(w for d in self.docs for w in d)

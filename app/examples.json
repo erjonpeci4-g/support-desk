@@ -8,7 +8,7 @@
   "customer": "C03"
  },
  {
-  "text": "I got a linen shirt in the sale 20 days ago, can I still send it back?",
+  "text": "The sweater arrived with a hole in it. What can I do?",
   "customer": "C05"
  },
  {
@@ -20,7 +20,7 @@
   "customer": "C08"
  },
  {
-  "text": "My bank shows two payments for the same order!",
+  "text": "Can I use two discount codes on one order?",
   "customer": "C10"
  },
  {
@@ -32,7 +32,7 @@
   "customer": "C14"
  },
  {
-  "text": "If I order Friday at 16:00 with overnight delivery, which day does it arrive?",
+  "text": "If I order on Thursday at 11:00 with overnight delivery, which day does it arrive?",
   "customer": "C16"
  },
  {

@@ -31,7 +31,7 @@ desk = {}
 async def life(app):
     g = Gateway()
     desk.update(gateway=g, store=store(g, os.environ.get("DESK_DATA", HERE / "data")), last={}, up=(0, {}))
-    g.embed(["warm up"])
+    g.search.index(g.policies.all())  # so the first customer does not wait for it
     metrics.VERSION.labels(VERSION).set(1)
     yield
     desk.clear()
@@ -54,7 +54,7 @@ async def only_this_page(request: Request, call_next):
 # Health
 
 @app.get("/healthz")
-def alive():
+async def alive():
     return {"ok": True}
 
 
@@ -77,7 +77,7 @@ async def ready():
 
 
 @app.get("/metrics")
-def numbers():
+async def numbers():
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 

@@ -10,14 +10,15 @@ spec:
       count: 4
       failureLimit: 1
       inconclusiveLimit: 1  # no answers to judge is not a pass: the release then stops and waits for a person
-      successCondition: len(result) > 0 && result[0] >= 0.85
-      failureCondition: len(result) > 0 && result[0] < 0.85
+      successCondition: len(result) > 0 && result[0] >= 0.92
+      failureCondition: len(result) > 0 && result[0] < 0.92
       provider:
         prometheus:
           address: http://prometheus.support-desk:9090  # full name: the release controller lives in another namespace
-          # needs at least 15 answers before it says anything
+          # The 42 check questions are ones the desk answers right, so a good release gets nearly all of them: 0.92 allows 3 misses.
+          # Needs 40 answers, about one round, before it says anything.
           query: |
-            sum(desk_check_questions_total{result="right",hash="{{args.hash}}"}) / (sum(desk_check_questions_total{hash="{{args.hash}}"}) >= 15)
+            sum(desk_check_questions_total{result="right",hash="{{args.hash}}"}) / (sum(desk_check_questions_total{hash="{{args.hash}}"}) >= 40)
     - name: model-calls-failing
       interval: 10s
       count: 4
