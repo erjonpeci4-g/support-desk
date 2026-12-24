@@ -46,20 +46,17 @@ class Gateway:
         self.waiting = dict(small=0, big=0)
         self.tracer = metrics.tracing()
         self.escalate = True
+        self.at_model = 0  # messages waiting for a model or being answered by one
         self.share = None  # called with each new cache entry, so other copies of the gateway get it too
 
     async def answer(self, text, customer, fresh=False):
         """fresh: neither take the answer from the cache nor put it there. Used by the questions that watch quality."""
         started = time.perf_counter()
-        metrics.IN_FLIGHT.inc()
         r = dict(text=text, customer=customer, route="person", answer=PERSON, source=[], shown=[], why="", steps=[], cost=[], cached=None, fresh=fresh)
-        try:
-            with self.tracer.start_as_current_span("answer") as span:
-                r["trace"] = f"{span.get_span_context().trace_id:032x}"
-                await self.run(r)
-                span.set_attributes({"desk.route": r["route"], "desk.why": r["why"], "desk.gpu_seconds": sum(c["seconds"] for c in r["cost"]), "desk.source": ",".join(r["source"])})
-        finally:
-            metrics.IN_FLIGHT.dec()
+        with self.tracer.start_as_current_span("answer") as span:
+            r["trace"] = f"{span.get_span_context().trace_id:032x}"
+            await self.run(r)
+            span.set_attributes({"desk.route": r["route"], "desk.why": r["why"], "desk.gpu_seconds": sum(c["seconds"] for c in r["cost"]), "desk.source": ",".join(r["source"])})
         r["seconds"] = round(time.perf_counter() - started, 4)
         metrics.ANSWERS.labels(r["route"]).inc()
         metrics.SECONDS.labels(r["route"]).observe(r["seconds"])
@@ -182,6 +179,7 @@ class Gateway:
             return None, "busy"
         self.waiting[model] += 1
         metrics.AT_MODEL.inc()
+        self.at_model += 1
         metrics.WAITING.labels(model).set(self.waiting[model])
         try:
             await self.places[model].acquire()
@@ -204,6 +202,7 @@ class Gateway:
         finally:
             self.places[model].release()
             metrics.AT_MODEL.dec()
+            self.at_model -= 1
         with self.step(r, "check answer") as st:
             problem = "was cut off" if reply is None else None if reply["needs_person"] or "guard" not in self.use else guard.after(reply["answer"], text, prompt.SYSTEM + ctx, own_ids)
             st["result"] = problem or "fine"

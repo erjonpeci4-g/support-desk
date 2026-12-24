@@ -3,6 +3,7 @@
 On one computer that is a file. In the cluster it is Valkey (the open Redis): every copy keeps the cache in its own memory for speed
 and reads what the others added or dropped, in one short round trip before each answer.
 """
+import asyncio
 import json
 import os
 from pathlib import Path
@@ -53,13 +54,29 @@ class Shared:
         import redis.asyncio as redis
         self.g, self.db, self.at, self.rev = gateway, redis.from_url(url, decode_responses=True, socket_timeout=2), "0", "0"
         self.stream = f"cache:{release()}"
+        self.lock, self.reads, self.last = asyncio.Lock(), 0, (0, None)
         gateway.share = self.put
 
     async def put(self, e):
         await self.db.xadd(self.stream, dict(e=pack(e)), maxlen=2000)
 
     async def sync(self):
-        """New answers from the other copies, and the policy facts if somebody changed them. Runs before each answer."""
+        """Runs before each answer. Messages that wait at the same time share one read, but only one that began after they came in:
+        a read already under way could have missed a policy change made just before."""
+        need = self.reads + 1
+        async with self.lock:
+            if self.last[0] < need:
+                self.reads += 1
+                try:
+                    await self.read()
+                    self.last = self.reads, None
+                except Exception as e:
+                    self.last = self.reads, e
+            if self.last[1]:
+                raise self.last[1]
+
+    async def read(self):
+        """New answers from the other copies, and the policy facts if somebody changed them."""
         p = self.db.pipeline(transaction=False)
         p.get("policies:rev")
         p.xread({self.stream: self.at}, count=500)

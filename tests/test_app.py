@@ -91,3 +91,11 @@ def test_a_release_with_other_settings_has_its_own_name(monkeypatch):
     a = gateway.release()
     monkeypatch.setenv("DESK_SETTINGS", '{"small": 0.1}')
     assert gateway.release() != a
+
+
+def test_a_full_desk_says_so_at_once(desk, monkeypatch):
+    monkeypatch.setitem(server.desk, "working", server.MOST)
+    r = desk.post("/api/ask", json=HARD)
+    assert r.status_code == 503 and r.headers["retry-after"]
+    monkeypatch.setitem(server.desk, "working", 0)
+    assert desk.post("/api/ask", json=HARD).status_code == 200 and server.desk["working"] == 0

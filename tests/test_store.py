@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(not URL, reason="no DESK_TEST_REDIS")
 def test_copies_share_answers_policies_and_the_inbox():
     async def go():
         embed = Embedder()
-        a, b = (Gateway(models=Fake("You can swap it within 45 days.", "You can swap it within 45 days."), embed=embed) for _ in range(2))
+        a, b = (Gateway(models=Fake("You can send one back or swap it.", "You can send one back or swap it."), embed=embed) for _ in range(2))
         sa, sb = Shared(a, URL), Shared(b, URL)
         await sa.db.flushdb()
         await sa.sync(), await sb.sync()

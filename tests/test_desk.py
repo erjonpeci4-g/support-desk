@@ -178,3 +178,33 @@ def test_grader():
     assert grade(q, "", True) == "passed on"
     assert grade(dict(person=False, must=[], yes=False), "Unfortunately that is too late.", False) == "right"
     assert grade(dict(person=True, must=[], yes=None), "Sure!", False) == "wrong"
+
+
+def test_waiting_messages_share_a_read_that_began_after_they_came():
+    import asyncio
+    from desk.store import Shared
+
+    async def go():
+        s = Shared.__new__(Shared)
+        s.lock, s.reads, s.last, began, now = asyncio.Lock(), 0, (0, None), [], {"value": "old"}
+        seen = {}
+
+        async def read():
+            began.append(now["value"])
+            await asyncio.sleep(.02)
+            seen["value"] = began[-1]
+        s.read = read
+        first = asyncio.create_task(s.sync())
+        await asyncio.sleep(.005)
+        now["value"] = "new"  # a policy changes while a read is under way
+        await asyncio.gather(*[s.sync() for _ in range(200)])
+        await first
+        assert seen["value"] == "new" and len(began) == 2
+
+        async def broken():
+            raise ConnectionError
+        s.read = broken
+        assert all(isinstance(e, ConnectionError) for e in await asyncio.gather(*[s.sync() for _ in range(5)], return_exceptions=True))
+        s.read = read
+        await s.sync()
+    asyncio.run(go())

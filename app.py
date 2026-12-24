@@ -23,6 +23,7 @@ from evals.grade import grade
 HERE = Path(__file__).resolve().parent
 PORT = int(os.environ.get("DESK_PORT", 8040))
 VERSION = os.environ.get("DESK_VERSION", "local")
+MOST = int(os.environ.get("DESK_MOST", 40))  # messages one copy works on at once, not counting those at a model
 IN_CLUSTER = bool(os.environ.get("DESK_REDIS"))
 desk = {}
 
@@ -30,7 +31,7 @@ desk = {}
 @asynccontextmanager
 async def life(app):
     g = Gateway()
-    desk.update(gateway=g, store=store(g, os.environ.get("DESK_DATA", HERE / "data")), last={}, up=(0, {}))
+    desk.update(gateway=g, store=store(g, os.environ.get("DESK_DATA", HERE / "data")), last={}, up=(0, {}), working=0)
     g.search.index(g.policies.all())  # so the first customer does not wait for it
     metrics.VERSION.labels(VERSION).set(1)
     yield
@@ -92,8 +93,17 @@ async def answer(text, customer, keep=True, fresh=False):
     g = desk["gateway"]
     if customer not in g.orders.customers:
         raise HTTPException(404, "No such customer")
-    await desk["store"].sync()
-    r = await g.answer(text, customer, fresh)
+    if desk["working"] - g.at_model >= MOST:  # a quick no is better than a queue in which everybody waits until they give up
+        metrics.TURNED_AWAY.inc()
+        raise HTTPException(503, "Too many messages at once. Please try again in a moment.", {"Retry-After": "2"})
+    desk["working"] += 1
+    metrics.IN_FLIGHT.inc()
+    try:
+        await desk["store"].sync()
+        r = await g.answer(text, customer, fresh)
+    finally:
+        desk["working"] -= 1
+        metrics.IN_FLIGHT.dec()
     m = dict(id=uuid.uuid4().hex[:12], at=time.time(), text=text, customer=customer, name=g.orders.customers[customer]["name"], route=r["route"], answer=r["answer"], source=r["source"], why=r["why"],
              steps=r["steps"], gpu=round(sum(c["seconds"] for c in r["cost"]), 3), cost=r["cost"], seconds=r["seconds"], cached=r["cached"], trace=r["trace"], reply=None, mark=None, version=VERSION)
     if keep:

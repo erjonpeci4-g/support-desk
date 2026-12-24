@@ -90,6 +90,7 @@ spec:
       containers:
         - name: jaeger
           image: jaegertracing/jaeger:2.23.0
+          args: [--set=extensions.jaeger_storage.backends.some_storage.memory.max_traces=5000]  # it keeps traces in memory, and a load test makes tens of thousands
           ports: [{containerPort: 16686}, {containerPort: 4318}]
           resources: {requests: {cpu: 50m, memory: 100Mi}, limits: {memory: 500Mi}}
 ---
